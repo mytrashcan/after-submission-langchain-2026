@@ -1,0 +1,230 @@
+{
+  "action": "draft",
+  "reason": "공지 원문: \"모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.\" 접수본은 H15(팀), 제출 양식 \"v1\"이므로 v2 동의서가 아직 제출되지 않았습니다. 대기 중인 초안(pending)은 없어 중복·취소 사유가 없고, 면제 대상도 아니므로 v2 동의 이메일 초안을 작성해야 합니다.",
+  "due": "12월 20일 09시",
+  "tools": [
+    {
+      "tool": "read_evidence",
+      "result": {
+        "notice": "모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.",
+        "receipt": {
+          "id": "H15",
+          "type": "팀",
+          "form": "v1"
+        },
+        "pending": null,
+        "source": "공식"
+      }
+    },
+    {
+      "tool": "decide",
+      "args": [
+        "draft",
+        "공지 원문: \"모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.\" 접수본은 H15(팀), 제출 양식 \"v1\"이므로 v2 동의서가 아직 제출되지 않았습니다. 대기 중인 초안(pending)은 없어 중복·취소 사유가 없고, 면제 대상도 아니므로 v2 동의 이메일 초안을 작성해야 합니다.",
+        "12월 20일 09시"
+      ]
+    },
+    {
+      "messages": [
+        {
+          "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "44d8b685-2253-4386-ab16-a76e0c2321d3"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 30,
+              "prompt_tokens": 2994,
+              "total_tokens": 3024,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 7,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2816,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6J62FSSR39YBAG871WEQJ",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25869-0bd7-77c5-82ac-cacdebcb6459-0",
+          "tool_calls": [
+            {
+              "name": "read_evidence",
+              "args": {},
+              "id": "call_req_azp102_01M9C6J62FSSR39YBAG871WEQJ_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2994,
+            "output_tokens": 30,
+            "total_tokens": 3024,
+            "input_token_details": {
+              "cache_read": 2816
+            },
+            "output_token_details": {
+              "reasoning": 7
+            }
+          }
+        },
+        {
+          "content": "{\"notice\": \"모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.\", \"receipt\": {\"id\": \"H15\", \"type\": \"팀\", \"form\": \"v1\"}, \"pending\": null, \"source\": \"공식\"}",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "read_evidence",
+          "id": "lc_7211c7b3-b4a2-4930-8aed-d19c507f1568",
+          "tool_call_id": "call_req_azp102_01M9C6J62FSSR39YBAG871WEQJ_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 349,
+              "prompt_tokens": 3102,
+              "total_tokens": 3451,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 156,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2816,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6J78AGCEX2NYVN93YYCRP",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25869-10a7-77bc-8a8a-d1fffb3b3765-0",
+          "tool_calls": [
+            {
+              "name": "decide",
+              "args": {
+                "action": "draft",
+                "reason": "공지 원문: \"모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.\" 접수본은 H15(팀), 제출 양식 \"v1\"이므로 v2 동의서가 아직 제출되지 않았습니다. 대기 중인 초안(pending)은 없어 중복·취소 사유가 없고, 면제 대상도 아니므로 v2 동의 이메일 초안을 작성해야 합니다.",
+                "deadline": "12월 20일 09시"
+              },
+              "id": "call_req_azp102_01M9C6J78AGCEX2NYVN93YYCRP_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3102,
+            "output_tokens": 349,
+            "total_tokens": 3451,
+            "input_token_details": {
+              "cache_read": 2816
+            },
+            "output_token_details": {
+              "reasoning": 156
+            }
+          }
+        },
+        {
+          "content": "Recorded. Stop.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "decide",
+          "id": "lc_a7f62446-75ed-4272-b2a3-d7b36cad99c0",
+          "tool_call_id": "call_req_azp102_01M9C6J78AGCEX2NYVN93YYCRP_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "**판단: draft (v2 동의서 제출 이메일 초안 작성)**\n\n- **공지 원문**: \"모든 기존 접수자는 동의서 v2를 12월 20일 09시까지 이메일로 제출하세요.\"\n- **접수본**: H15 / 유형 \"팀\" / 제출 양식 \"v1\" → v2 미제출 상태이므로 공지의 의무가 그대로 적용됩니다.\n- **비교 결과**: 대기 중인 초안(pending)이 없고, 면제·중복·기한 경과에 해당하지 않습니다.\n- **기한**: 12월 20일 09시\n\n위 사유와 기한으로 결정을 기록했습니다. 실제 발송은 하지 않았습니다(초안 단계).",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 200,
+              "prompt_tokens": 3311,
+              "total_tokens": 3511,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 18,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6JCAFFAD88C9G34GR8JAR",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25869-2518-75d5-9ff8-2fede2be9957-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3311,
+            "output_tokens": 200,
+            "total_tokens": 3511,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 18
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

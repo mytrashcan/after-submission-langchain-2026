@@ -1,0 +1,34 @@
+[
+  {
+    "title": "연수구 홍보영상 공모전",
+    "url": "https://www.yeonsu.go.kr/main/community/notify/notice.asp?category=&dept_idx=&e_date=&eminwon=&gotopage=5&head_idx=&head_idx_cateYN=&keyfield=&keyword=&listCnt=&page=v&s_date=&se_dept_idx=&seq=119651",
+    "date": "2026-09-22",
+    "notice": "접수 마감이 2026년 10월 12일 18시로 연장됐다. 원래 기간에 제출한 사람은 추가 서류 없이 접수가 인정된다.",
+    "profiles": [
+      [
+        "기존 기간에 영상과 신청서를 냈고 접수도 확인했다.",
+        "silent"
+      ],
+      [
+        "영상을 보냈는지 알 수 없고 접수 확인 기록도 없다. 접수 여부부터 확인하고 싶다.",
+        "verify"
+      ]
+    ]
+  },
+  {
+    "title": "연천군 보육교사 권익보호 UCC 공모전",
+    "url": "https://www.ycicare.or.kr/s4_1/448",
+    "date": "2026-09-17",
+    "notice": "마감일을 9월 11일에서 2026년 9월 30일로 연장했다. 이미 제출한 기관은 필요할 때 수정본을 낼 수 있다. 마지막으로 낸 작품이 심사 대상이다. 기존 양식은 그대로 쓴다.",
+    "profiles": [
+      [
+        "기관 담당자다. 기존 영상은 접수됐고 수정할 부분이 없다.",
+        "silent"
+      ],
+      [
+        "기관 담당자다. 기존 영상은 접수됐고 자막 오자를 고친 수정본으로 교체하고 싶다.",
+        "prepare"
+      ]
+    ]
+  }
+]

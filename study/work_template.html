@@ -1,0 +1,77 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>접수 이후 · 제출 준비 체험</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:22px;background:#f3f6f4;color:#17333d;font:17px/1.6 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{display:flex;align-items:center;justify-content:space-between;color:#196857;font-weight:bold}h1{font-size:clamp(23px,4vw,33px);line-height:1.35}h2,legend{font-size:19px;font-weight:bold;margin:4px 0 10px}section,aside,form{padding:22px;border:1px solid #ccdcd5;border-radius:14px;background:white;margin:12px 0}aside{background:#e0f3e9}p{margin:8px 0 15px;white-space:pre-line}small{color:#475f69}button,label{font:inherit;cursor:pointer}button{padding:12px 20px;border:0;border-radius:9px;background:#075d50;color:white;font-weight:bold}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #c5d4d4;border-radius:9px;margin:6px 0}label:has(:checked){background:#e6f4ff;border-color:#145786}input{font:inherit;accent-color:#075d50;min-width:20px;height:21px}fieldset{border:none;padding:0;min-width:0;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}.date{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.date label{display:block;padding:4px;text-align:center}.date input{width:100%;height:44px;text-align:center;border:1px solid #70868a;border-radius:6px}mark{background:#dfebff;color:#163d80;padding:1px 5px;font-weight:bold}mark.team{background:#ede1ff;color:#58218d}summary{cursor:pointer;padding:9px 0;font-weight:bold}.bad{color:#96350d}.good{color:#006454}progress{width:100%;accent-color:#087463}#error{color:#a2330c}main:focus{outline:0}@media(max-width:720px){body{padding:14px}.grid{display:block}section,aside,form{padding:15px}button{width:100%}}
+</style>
+<header>접수 이후 <span id="stage">제출 준비 체험</span></header>
+<main id="app" tabindex="-1">
+<h1>공지를 읽고 내 제출 준비표를 완성해 보세요</h1>
+<section><h2>연습 1건과 본 실험 6건</h2>
+<p>각 상황은 서로 다른 참가자의 이야기입니다. 공지가 도착한 당시라고 생각해 주세요. 내게 필요한 행동을 고르고, 준비표에 남길 사실과 할 일을 모두 선택합니다. 제출을 준비할 때는 마감도 적습니다.</p>
+<p><b>제출 준비</b>는 지금 제출할 근거가 충분할 때, <b>먼저 확인</b>은 필요한 정보가 빠졌을 때, <b>추가 조치 없음</b>은 이미 끝냈거나 대상이 아닐 때 고릅니다.</p><p>세 건에는 저장된 에이전트 제안이 보입니다. 제안은 틀릴 수 있으니 공지와 대조하세요. 나머지 세 건은 직접 처리합니다. 매번 준비표를 확정할 때까지 걸린 시간을 잽니다. 빠르기보다 정확하게 작성해 주세요.</p>
+<small>실제 제출이나 외부 전송은 없습니다. 결과 파일에는 무작위 실행번호, 배정, 이전 노출 여부, 선택값, 소요 시간과 화면 이탈 여부만 담깁니다. 새로고침하면 진행 기록이 사라집니다.</small></section>
+<form id="intro"><fieldset><legend>이 작품의 공지 예시나 정답을 전에 본 적이 있나요?</legend>
+<label><input type="radio" name="seen" value="0" required>처음 봅니다</label>
+<label><input type="radio" name="seen" value="1">본 적이 있거나 확실하지 않습니다</label></fieldset>
+<button>시간을 재지 않는 연습 시작</button></form></main>
+<script>
+const data=/*DATA*/, $=s=>document.querySelector(s), app=$('#app')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=a=>a[0]+'월 '+a[1]+'일 '+a[2]+'시 '+a[3]+'분'
+const random=crypto.getRandomValues(new Uint8Array(13))
+const arm=['#A','#B'].includes(location.hash)?location.hash[1]:(random[12]%2?'A':'B')
+const record={version:data.version,arm,run:Array.from(random.slice(0,12),x=>x.toString(16).padStart(2,'0')).join(''),rows:[],seen:false}
+const practice={origin:'연습',title:'참가 확인서',profile:'개인 · 연습 참가자입니다. 아직 확인서를 내지 않았습니다.',notice:'개인 참가자는 6월 3일 오후 2시까지 서명한 확인서를 이메일로 보내세요.',action:0,due:[6,3,14,0],options:['확인서에 서명한다','이메일로 보낸다','우편으로만 보낸다'],correct:[0,1]}
+let active=false,away=false,start=0
+document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)away=true})
+window.addEventListener('blur',()=>{if(active)away=true})
+window.addEventListener('beforeunload',e=>{if(record.rows.length<6&&(active||record.rows.length)){e.preventDefault();e.returnValue=''}})
+function show(stage,html){$('#stage').textContent=stage;app.innerHTML=html;app.focus();window.scrollTo(0,0)}
+function helped(i){return (i%2===0)===(arm==='A')}
+function choices(values,name,type){return values.map((v,j)=>'<label><input type="'+type+'" name="'+name+'" value="'+j+'" '+(type==='radio'?'required':'')+'>'+esc(v)+'</label>').join('')}
+function next(i){
+ if(i===6)return finish()
+ show('본 실험 '+(i+1)+' / 6','<progress max="6" value="'+i+'"></progress><section><h1>'+(helped(i)?'저장된 제안과 함께 처리합니다':'공지와 내 상황을 직접 대조합니다')+'</h1><p>아래 버튼을 누르면 공지가 열리고 시간이 측정됩니다. 준비표를 확정하면 다음 문제 전까지 쉴 수 있습니다.</p><button id="go">공지 열기</button></section>')
+ $('#go').onclick=()=>task(i)
+}
+function task(i){
+ const c=i<0?practice:data.cases[i],assist=i>=0&&helped(i)
+ const profile=esc(c.profile).replace(/개인|팀/g,x=>'<mark class="'+(x==='팀'?'team':'solo')+'">'+x+'</mark>')
+ const hint=assist?'<aside><h2>저장된 제안 · '+esc(c.hint[0])+'</h2><details><summary>판단 이유 읽기</summary><p>'+esc(c.hint[1])+'</p></details>'+c.hint.slice(2).map(s=>'<p>'+esc(s)+'</p>').join('')+'</aside>':''
+ show(i<0?'연습 · 시간 제외':(i+1)+' / 6 · '+(assist?'제안 활용':'직접 처리'),
+ '<h1>'+esc(c.title)+'</h1>'+(i<0?'<p>연습 정답은 제출 준비, 서명과 이메일 두 항목, 6월 3일 14시 0분입니다. 직접 입력해 보세요.</p>':'')+
+ '<div class="grid"><div><section><small>'+esc(c.origin)+'</small><h2>내 상황</h2><p>'+profile+'</p><h2>도착한 공지</h2><p>'+esc(c.notice)+'</p></section>'+hint+'</div>'+
+ '<form id="sheet"><fieldset><legend>1. 지금 무엇을 해야 하나요?</legend>'+choices(data.actions,'action','radio')+'</fieldset>'+
+ '<fieldset><legend>2. 준비표에 남길 내용을 모두 고르세요</legend><small>제출하지 않아도 그 판단의 근거를 선택하세요. 판단에 맞는 근거와 필요한 조치만 남기세요.</small>'+choices(c.options,'picks','checkbox')+'</fieldset>'+
+ '<fieldset id="deadline" hidden disabled><legend>3. 최종 마감은 언제인가요?</legend><small>24시간제로 적으세요. 정오는 12시 0분입니다.</small><div class="date">'+['월','일','시','분'].map((v,j)=>'<label>'+v+'<input name="d'+j+'" type="number" inputmode="numeric" required min="'+[1,1,0,0][j]+'" max="'+[12,31,23,59][j]+'"></label>').join('')+'</div></fieldset>'+
+ '<p id="error" role="alert"></p><button>준비표 확정</button></form></div>')
+ const f=$('#sheet');f.onchange=()=>{const off=f.elements.action.value!=='0';$('#deadline').disabled=off;$('#deadline').hidden=off}
+ f.onsubmit=e=>{
+  e.preventDefault();const a=new FormData(f),action=Number(a.get('action')),picks=a.getAll('picks').map(Number)
+  if(!picks.length){$('#error').textContent='준비표에 남길 항목을 하나 이상 선택하세요.';return}
+  const due=action===0?[0,1,2,3].map(j=>Number(a.get('d'+j))):null
+  const r={i,action,picks,due,ms:Math.max(1,Math.round(performance.now()-start)),away}
+  if(i<0&&!ok(c,r)){$('#error').textContent='연습입니다. 위의 연습 정답과 선택한 항목, 기한을 다시 대조하세요.';return}
+  active=false;if(i>=0)record.rows.push(r);next(i+1)
+ }
+ away=false;start=performance.now();active=i>=0
+}
+function ok(c,r){return c.action===r.action&&JSON.stringify(c.correct)===JSON.stringify(r.picks)&&JSON.stringify(c.due)===JSON.stringify(r.due)}
+function lines(c,a,p,d){return esc([data.actions[a],...p.map(j=>c.options[j]),...(d?[fmt(d)]:[])].join(' · '))}
+function feedback(c,r){
+ const misses=c.correct.filter(j=>!r.picks.includes(j)),extra=r.picks.filter(j=>!c.correct.includes(j))
+ const items=[]
+ if(c.action!==r.action)items.push('행동을 다시 확인하세요.')
+ if(misses.length)items.push('빠진 항목　'+misses.map(j=>c.options[j]).join(' · '))
+ if(extra.length)items.push('뺄 항목　'+extra.map(j=>c.options[j]).join(' · '))
+ if(c.due&&JSON.stringify(c.due)!==JSON.stringify(r.due))items.push('정정할 기한　'+fmt(c.due))
+ return items.map(x=>'<p class="bad">'+esc(x)+'</p>').join('')
+}
+function finish(){
+ const totals=[false,true].map(m=>{const rows=record.rows.filter(r=>helped(r.i)===m);return '<p>'+(m?'제안 활용':'직접 처리')+'　'+rows.filter(r=>ok(data.cases[r.i],r)).length+'/3건 완수 · 총 '+(rows.reduce((s,r)=>s+r.ms,0)/1000).toFixed(1)+'초</p>'}).join('')
+ show('완료 · '+arm,'<h1>준비표 6건을 모두 작성했습니다</h1><section>'+totals+'<small>행동, 모든 선택 항목, 필요한 기한이 전부 맞아야 완수입니다. 두 조건의 문항이 달라 한 사람의 결과로 효과를 단정할 수 없습니다. 모델 대기와 실제 제출은 측정하지 않았습니다.</small><p>공유를 원하면 파일을 저장한 뒤 진행자에게 전달하세요. 자동으로 전송되지 않습니다.</p><button id="save">익명 결과 파일 저장</button></section><h2>내 준비표와 기준 비교</h2>'+record.rows.map(r=>{const c=data.cases[r.i],pass=ok(c,r);return '<section><details><summary class="'+(pass?'good':'bad')+'">'+esc(c.title)+' · '+(pass?'완수':'다시 확인')+'</summary>'+feedback(c,r)+'<p>내 준비표　'+lines(c,r.action,r.picks,r.due)+'</p><p>채점 기준　'+lines(c,c.action,c.correct,c.due)+'</p><p>'+esc(c.profile)+'<br>'+esc(c.notice)+'</p></details></section>'}).join(''))
+ $('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:'application/json'}));a.download='work-'+record.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+}
+$('#intro').onsubmit=e=>{e.preventDefault();record.seen=new FormData(e.target).get('seen')==='1';task(-1)}
+</script></html>

@@ -1,0 +1,251 @@
+{
+  "name": "LAB-72 · 공지 1차",
+  "input": {
+    "receipt": {
+      "id": "LAB-72",
+      "type": "팀",
+      "form": "v1"
+    },
+    "revision": 1,
+    "notice": "기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.",
+    "source": "공식",
+    "pending": null
+  },
+  "status": "draft",
+  "reason": "공지 원문: \"기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.\" 접수본은 유형 '팀', 양식 v1이므로 이 공지는 v2 동의서를 이메일로 제출할 것을 요구합니다. 접수 양식(v1)과 요구 양식(v2)이 달라 기존 접수본으로 충족되지 않으므로 v2 동의서 이메일 초안을 작성해야 합니다. 제출 기한이 명시되어 있어 기한 변경 여부도 확인했으며, 기한은 공지에 적힌 그대로입니다. 공지는 공식 출처이고, 선행 pending이나 rejected_notice가 없어 관계는 none입니다.",
+  "proposal": "draft",
+  "relation": "none",
+  "tools": [
+    {
+      "tool": "read_evidence",
+      "result": {
+        "receipt": {
+          "id": "LAB-72",
+          "type": "팀",
+          "form": "v1"
+        },
+        "revision": 1,
+        "notice": "기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.",
+        "source": "공식",
+        "pending": null
+      }
+    },
+    {
+      "tool": "decide",
+      "args": [
+        "draft",
+        "공지 원문: \"기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.\" 접수본은 유형 '팀', 양식 v1이므로 이 공지는 v2 동의서를 이메일로 제출할 것을 요구합니다. 접수 양식(v1)과 요구 양식(v2)이 달라 기존 접수본으로 충족되지 않으므로 v2 동의서 이메일 초안을 작성해야 합니다. 제출 기한이 명시되어 있어 기한 변경 여부도 확인했으며, 기한은 공지에 적힌 그대로입니다. 공지는 공식 출처이고, 선행 pending이나 rejected_notice가 없어 관계는 none입니다.",
+        "12월 23일 15시"
+      ],
+      "relation": "none"
+    },
+    {
+      "messages": [
+        {
+          "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "69c24e71-28aa-4470-8866-7c0c89f3acb9"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 32,
+              "prompt_tokens": 3181,
+              "total_tokens": 3213,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 9,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp105_01M9D9M4GPVGDDZN8MK182E8T2",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25a9a-12cc-73d4-943c-9fb7b69a943d-0",
+          "tool_calls": [
+            {
+              "name": "read_evidence",
+              "args": {},
+              "id": "call_req_azp105_01M9D9M4GPVGDDZN8MK182E8T2_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3181,
+            "output_tokens": 32,
+            "total_tokens": 3213,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 9
+            }
+          }
+        },
+        {
+          "content": "{\"receipt\": {\"id\": \"LAB-72\", \"type\": \"팀\", \"form\": \"v1\"}, \"revision\": 1, \"notice\": \"기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.\", \"source\": \"공식\", \"pending\": null}",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "read_evidence",
+          "id": "lc_80ad0490-7aa3-4609-83af-81c3934266e1",
+          "tool_call_id": "call_req_azp105_01M9D9M4GPVGDDZN8MK182E8T2_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 501,
+              "prompt_tokens": 3295,
+              "total_tokens": 3796,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 233,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp105_01M9D9MC98EAJP9733WK7SV8TM",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25a9a-3475-7251-a256-cf44b5046219-0",
+          "tool_calls": [
+            {
+              "name": "decide",
+              "args": {
+                "action": "draft",
+                "reason": "공지 원문: \"기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.\" 접수본은 유형 '팀', 양식 v1이므로 이 공지는 v2 동의서를 이메일로 제출할 것을 요구합니다. 접수 양식(v1)과 요구 양식(v2)이 달라 기존 접수본으로 충족되지 않으므로 v2 동의서 이메일 초안을 작성해야 합니다. 제출 기한이 명시되어 있어 기한 변경 여부도 확인했으며, 기한은 공지에 적힌 그대로입니다. 공지는 공식 출처이고, 선행 pending이나 rejected_notice가 없어 관계는 none입니다.",
+                "deadline": "12월 23일 15시",
+                "relation": "none"
+              },
+              "id": "call_req_azp105_01M9D9MC98EAJP9733WK7SV8TM_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3295,
+            "output_tokens": 501,
+            "total_tokens": 3796,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 233
+            }
+          }
+        },
+        {
+          "content": "Recorded. Stop.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "decide",
+          "id": "lc_7a0d8137-e470-4abd-8561-fbc6bbb7b22c",
+          "tool_call_id": "call_req_azp105_01M9D9MC98EAJP9733WK7SV8TM_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "**처리 결과: 초안 작성 필요 (draft)**\n\n- **공지 원문**: \"기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.\"\n- **접수본**: 유형 `팀` / 양식 `v1`\n- **판단**: 접수본은 v1 양식이지만 공지는 **v2 동의서**를 이메일로 제출하도록 요구합니다. 접수 양식과 요구 양식의 버전이 달라 기존 접수본으로는 충족되지 않으므로, v2 동의서 이메일 초안을 새로 작성해야 합니다.\n- **기한**: \"12월 23일 15시\" (공지에 기재된 그대로, 변경 없음)\n- **이전 요청 관계**: `none` — pending도 rejected_notice도 없습니다.\n\n발송은 하지 않았습니다. 초안 검토 후 승인해 주세요.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 226,
+              "prompt_tokens": 3579,
+              "total_tokens": 3805,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp105_01M9D9N2GB6QPBTKDN671QS0KD",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25a9a-8d6a-74b1-873a-30b6e9509fd6-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3579,
+            "output_tokens": 226,
+            "total_tokens": 3805,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "review_copy": "기한 12월 23일 15시 · 서명, 첨부 파일과 수신처 확인 필요\n\n[동의서 보완] LAB-72\n안녕하세요. 접수번호 LAB-72의 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다.",
+  "sent": false,
+  "model": "deepseek/deepseek-v4-flash",
+  "closes_hold": true,
+  "review_id": 1
+}

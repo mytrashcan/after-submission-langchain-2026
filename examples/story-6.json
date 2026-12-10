@@ -1,0 +1,22 @@
+{
+  "name": "A-17 · 공지 2차",
+  "input": {
+    "receipt": {
+      "id": "A-17",
+      "type": "개인",
+      "form": "v1"
+    },
+    "source": "공식",
+    "revision": 2,
+    "notice": "보완 대상 전체 명단은 A-17 한 건입니다. A-17은 동의서 v2를 12월 18일 17시까지 이메일로 제출하세요. 다른 접수자는 추가 제출이 없습니다.",
+    "pending": null
+  },
+  "status": "silent",
+  "reason": "이미 확인한 공지보다 이전 버전입니다.",
+  "proposal": null,
+  "tools": [],
+  "review_copy": "",
+  "sent": false,
+  "model": null,
+  "closes_hold": false
+}

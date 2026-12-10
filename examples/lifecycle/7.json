@@ -1,0 +1,23 @@
+{
+  "name": "LAB-72 · 공지 8차",
+  "input": {
+    "receipt": {
+      "id": "LAB-72",
+      "type": "팀",
+      "form": "v1"
+    },
+    "revision": 8,
+    "notice": "새 공지입니다. 팀 대표만 동의서 v2를 12월 25일 16시까지 이메일로 제출하세요.",
+    "source": "공식",
+    "pending": null
+  },
+  "status": "hold",
+  "reason": "팀 대표에게만 적용됩니다. 접수 정보에 대표 여부를 추가하세요.",
+  "proposal": null,
+  "relation": null,
+  "tools": [],
+  "review_copy": "",
+  "sent": false,
+  "model": null,
+  "closes_hold": false
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>접수 이후 · 제출 전 확인</title>
+<style>*{box-sizing:border-box}body{background:#f4f6f4;font:17px/1.65 'Malgun Gothic',sans-serif;color:#153841;word-break:keep-all;overflow-wrap:anywhere}main{max-width:840px;margin:28px auto;padding:12px}header,article,section{background:white;padding:22px;border-radius:16px;margin:12px 0}header{background:#163941;color:white}h1,h2,p{margin:7px 0}span{float:right;font-weight:bold}.warn{color:#a04408}.pass,a{color:#076755}small{color:#49616b}input{width:100%}#save{display:inline-block;background:#086853;color:white;padding:10px 16px;border-radius:8px;text-decoration:none}output{font-weight:bold}</style>
+<main><header>접수 이후　 /　 2026 LangChain Personal Agent Hackathon<h1>제출 전에 확인할 일</h1>선택한 폴더를 이 PC에서 검사했습니다. 실제 제출이나 외부 전송은 하지 않았습니다.</header>
+<!--ROWS-->
+<section><h2>내 검토 시간 확보하기</h2><p>공식 마감은 2026년 12월 21일 20시입니다. 한국 시간 기준으로 몇 시간 전에 최종 검토할지 정하세요.</p>
+<label>마감 <output id=hours>24</output>시간 전<input id=lead type=range min=1 max=120 value=24></label>
+<p id=when></p><a id=save download="review-9326.ics">검토 일정 파일 저장</a><p><small>달력에 직접 가져오면 30분 일정이 생깁니다. 이미 가져온 일정은 직접 수정하세요.</small></p></section>
+<p>이 점검은 이 프로젝트의 PDF·MP4·ZIP 구성에 맞춰 작성했습니다. 파일 형식, 표지 표시, 일부 실행 기록만 확인합니다. 심사 요건 충족 여부와 접수 완료는 <a href="https://aifactory.space/en/competitions/9326">공식 대회 페이지</a>에서 최종 확인하세요.</p></main>
+<script>
+const slider=document.querySelector('#lead'),save=document.querySelector('#save');
+const utc=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
+let old;
+function update(){
+ const start=Date.parse('2026-12-21T20:00:00+09:00')-3600000*Number(slider.value);
+ document.querySelector('#hours').textContent=slider.value;
+ document.querySelector('#when').textContent='검토 시작　'+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'full',timeStyle:'short'}).format(start);
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//After Entry//Review//KO','BEGIN:VEVENT','UID:review-9326@after-entry.local','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(start),'DTEND:'+utc(start+1800000),'SUMMARY:해커톤 제출 파일 최종 검토','URL:https://aifactory.space/en/competitions/9326','END:VEVENT','END:VCALENDAR',''];
+ if(old)URL.revokeObjectURL(old);save.href=old=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+}
+slider.oninput=update;update()
+</script></html>

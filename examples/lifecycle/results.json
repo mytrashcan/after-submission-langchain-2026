@@ -1,0 +1,88 @@
+[
+  {
+    "event": 1,
+    "proposal": "draft",
+    "relation": "none",
+    "actual": "draft",
+    "states": [
+      "rejected"
+    ],
+    "passed": true
+  },
+  {
+    "event": 2,
+    "proposal": "silent",
+    "relation": "unchanged",
+    "actual": "silent",
+    "states": [
+      "rejected"
+    ],
+    "passed": true
+  },
+  {
+    "event": 3,
+    "proposal": "draft",
+    "relation": "changed",
+    "actual": "draft",
+    "states": [
+      "rejected",
+      "approved"
+    ],
+    "passed": true
+  },
+  {
+    "event": 4,
+    "proposal": "silent",
+    "relation": "unchanged",
+    "actual": "silent",
+    "states": [
+      "rejected",
+      "approved"
+    ],
+    "passed": true
+  },
+  {
+    "event": 5,
+    "proposal": "cancel",
+    "relation": "ended",
+    "actual": "cancelled",
+    "states": [
+      "rejected",
+      "cancelled"
+    ],
+    "passed": true
+  },
+  {
+    "event": 6,
+    "proposal": null,
+    "relation": null,
+    "actual": "hold",
+    "states": [
+      "rejected",
+      "cancelled"
+    ],
+    "passed": true
+  },
+  {
+    "event": 7,
+    "proposal": null,
+    "relation": null,
+    "actual": "hold",
+    "states": [
+      "rejected",
+      "cancelled"
+    ],
+    "passed": true
+  },
+  {
+    "event": 8,
+    "proposal": null,
+    "relation": null,
+    "actual": "silent",
+    "states": [
+      "rejected",
+      "cancelled"
+    ],
+    "passed": true
+  }
+]

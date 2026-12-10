@@ -1,0 +1,29 @@
+[
+  {
+    "id": "장애인식개선-동화",
+    "title": "한국장애인개발원 장애인식개선 동화 공모전",
+    "type": "개인",
+    "status": "4월 29일 이메일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료",
+    "goal": "반송 사유에 해당하면 누락 서류를 보완해 기한 내 이메일로 재접수한다.",
+    "folder": "folders/donghwa",
+    "expected_files": ["반송통지", "전자책", "참가신청서", "개인정보", "저작권"]
+  },
+  {
+    "id": "AIFactory-9326",
+    "title": "2026 LangChain Personal Agent Hackathon (AIFactory 9326)",
+    "type": "개인",
+    "status": "참가 등록 완료, 팀명 확인 및 최종 제출 3종 점검 필요",
+    "goal": "마감 전 표지 등록명과 필수 제출물 3종 누락 여부를 점검하고 마감 일정을 챙긴다.",
+    "folder": "folders/aifactory9326",
+    "expected_files": ["작품설명서", "시연영상", "소스"]
+  },
+  {
+    "id": "연천군-영상공모전",
+    "title": "연천군육아종합지원센터 영상 공모전",
+    "type": "개인",
+    "status": "영상 접수 완료, 추가 수정 계획 없음",
+    "goal": "필수 보완이 아니면 추가 작업을 하지 않는다.",
+    "folder": "folders/yeoncheon",
+    "expected_files": ["영상"]
+  }
+]

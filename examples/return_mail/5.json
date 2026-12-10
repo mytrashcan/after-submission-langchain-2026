@@ -1,0 +1,261 @@
+{
+  "source": {
+    "title": "장애인식개선 동화 공모전 재접수",
+    "date": "2026-05-06",
+    "notice": "4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 다시 접수한다. 정상 접수작과 새 출품작은 제외된다. 2026년 5월 6일부터 5월 8일 17시까지 공지에 적힌 이메일로 보낸다. 제출물은 발송 시각과 수신 주소 및 실패 원인이 보이는 반송 통지 스캔본, 전자책 PDF, 참가 신청서, 개인정보 동의서, 저작권 동의서다."
+  },
+  "profile": "4월 29일에 보냈고 용량 초과 반송 통지를 받았다. 오늘 증빙과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았다.",
+  "model": "deepseek/deepseek-v4-flash",
+  "tools": [
+    {
+      "tool": "read_notice",
+      "result": {
+        "title": "장애인식개선 동화 공모전 재접수",
+        "date": "2026-05-06",
+        "notice": "4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 다시 접수한다. 정상 접수작과 새 출품작은 제외된다. 2026년 5월 6일부터 5월 8일 17시까지 공지에 적힌 이메일로 보낸다. 제출물은 발송 시각과 수신 주소 및 실패 원인이 보이는 반송 통지 스캔본, 전자책 PDF, 참가 신청서, 개인정보 동의서, 저작권 동의서다."
+      }
+    },
+    {
+      "tool": "read_profile",
+      "result": "4월 29일에 보냈고 용량 초과 반송 통지를 받았다. 오늘 증빙과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았다."
+    },
+    {
+      "tool": "decide",
+      "result": {
+        "action": "silent",
+        "reason": "공지(2026-05-06)는 4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 재접수하며, 기간은 5월 6일~5월 8일 17시입니다. 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하지만, 오늘 증빙(반송 통지 스캔본)과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았으므로 남은 필수 조치가 없습니다.",
+        "steps": []
+      }
+    }
+  ],
+  "decision": {
+    "action": "silent",
+    "reason": "공지(2026-05-06)는 4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 재접수하며, 기간은 5월 6일~5월 8일 17시입니다. 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하지만, 오늘 증빙(반송 통지 스캔본)과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았으므로 남은 필수 조치가 없습니다.",
+    "steps": []
+  },
+  "messages": [
+    {
+      "content": "공지가 도착했습니다. 내 이력에 맞춰 필요한 일만 준비하세요.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "56659e80-52c6-4381-8a5d-34c7f2c57b0f"
+    },
+    {
+      "content": "I'll read the notice and my profile first.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 45,
+          "prompt_tokens": 3015,
+          "total_tokens": 3060,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 2944,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-74cce4fcd34d62b0be8258bfbe6b721b",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25d63-05f8-760d-8a95-057577017fed-0",
+      "tool_calls": [
+        {
+          "name": "read_notice",
+          "args": {},
+          "id": "call_093d5eef20ad401cb391c1c1",
+          "type": "tool_call"
+        },
+        {
+          "name": "read_profile",
+          "args": {},
+          "id": "call_cd751395c81d495bb50dd8b3",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3015,
+        "output_tokens": 45,
+        "total_tokens": 3060,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "content": "{\"title\": \"장애인식개선 동화 공모전 재접수\", \"date\": \"2026-05-06\", \"notice\": \"4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 다시 접수한다. 정상 접수작과 새 출품작은 제외된다. 2026년 5월 6일부터 5월 8일 17시까지 공지에 적힌 이메일로 보낸다. 제출물은 발송 시각과 수신 주소 및 실패 원인이 보이는 반송 통지 스캔본, 전자책 PDF, 참가 신청서, 개인정보 동의서, 저작권 동의서다.\"}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "read_notice",
+      "id": "lc_689dfb69-020e-4774-83d6-343ccf2e7b0b",
+      "tool_call_id": "call_093d5eef20ad401cb391c1c1",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "\"4월 29일에 보냈고 용량 초과 반송 통지를 받았다. 오늘 증빙과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았다.\"",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "read_profile",
+      "id": "lc_d34a0468-3528-4472-8686-bf8a86ae2ff4",
+      "tool_call_id": "call_cd751395c81d495bb50dd8b3",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 229,
+          "prompt_tokens": 3293,
+          "total_tokens": 3522,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3200,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-4e09bc30d970e56dde55aefda9e150f7",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25d63-124c-75d3-9d3c-23d98f089f6d-0",
+      "tool_calls": [
+        {
+          "name": "decide",
+          "args": {
+            "action": "silent",
+            "reason": "공지(2026-05-06)는 4월 30일까지 응모했으나 용량 초과로 반송 통지를 받은 경우에만 재접수하며, 기간은 5월 6일~5월 8일 17시입니다. 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하지만, 오늘 증빙(반송 통지 스캔본)과 서류를 모두 다시 보냈고 정상 접수 확인까지 받았으므로 남은 필수 조치가 없습니다.",
+            "steps": []
+          },
+          "id": "call_3585c71b70c24e61921e5343",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3293,
+        "output_tokens": 229,
+        "total_tokens": 3522,
+        "input_token_details": {
+          "cache_read": 3200
+        },
+        "output_token_details": {
+          "reasoning": 22
+        }
+      }
+    },
+    {
+      "content": "Recorded. Stop.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "decide",
+      "id": "lc_05222af5-c72a-4937-aa9d-99cc29581a81",
+      "tool_call_id": "call_3585c71b70c24e61921e5343",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "확인 결과, 별도로 하실 일은 없습니다.\n\n- 공지(2026-05-06)는 4월 30일까지 응모했으나 **용량 초과 반송 통지를 받은 경우에만** 5월 6일~5월 8일 17시까지 재접수하는 건입니다.\n- 이력상 4월 29일 발송 후 용량 초과 반송을 받아 대상자에 해당하지만, 오늘 반송 통지 스캔본과 서류 일체를 다시 보내고 **정상 접수 확인까지 받으셨습니다.**\n\n따라서 추가 제출이나 확인은 필요하지 않고, 마감(5월 8일 17시) 전에 이미 마무리된 상태입니다.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 176,
+          "prompt_tokens": 3521,
+          "total_tokens": 3697,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "text_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "video_tokens": 0
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "a8aba447c740449173ecf8495a391689",
+        "finish_reason": "stop",
+        "logprobs": null,
+        "normalized_finish_reason": "stop"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25d63-20b9-7178-8bd6-0fa6b0759183-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3521,
+        "output_tokens": 176,
+        "total_tokens": 3697,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>접수 이후 · 판단 시간 비교</title>
+<style>body{max-width:700px;margin:6vh auto;padding:18px;background:#f2f5f4;color:#153840;font:17px/1.7 'Malgun Gothic',sans-serif}main{padding:26px;background:white;border-radius:20px}button,a{display:inline-block;margin:6px 3px;padding:12px 17px;border:0;border-radius:9px;color:white;background:#086853;font:inherit;cursor:pointer}aside{padding:16px;background:#e7f3ef;white-space:pre-wrap}p{white-space:pre-wrap}small{color:#48616c}</style>
+<small>접수 이후　 /　 개인 사용성 시험</small><main id="panel"></main>
+<script>
+const items=/*DATA*/[], names={draft:'초안 준비',silent:'조치 없음',hold:'확인 보류',cancel:'기존 초안 취소'},panel=document.querySelector('main');
+const add=(tag,text)=>{let e=document.createElement(tag);e.textContent=text;panel.append(e);return e};
+const button=(text,fn)=>add('button',text).onclick=fn;
+let results=[],order=[],start,group;
+function begin(g){
+ group=g;
+ order=items.map((x,i)=>({...x,help:Boolean((i+Math.floor(i/2)+g)%2)}));
+ order=order.filter((_,i)=>i%2===0).concat(order.filter((_,i)=>i%2===1));
+ next()
+}
+function next(){
+ panel.replaceChildren();
+ if(results.length===order.length)return finish();
+ const x=order[results.length],d=x.input;
+ add('small',(results.length+1)+' / '+order.length+'　'+(x.help?'AI 제안 있음':'직접 판단'));
+ add('h2',d.receipt.id+' · '+d.receipt.type+' 접수 · '+d.receipt.form+' 제출');
+ add('p',d.source+' 공지\n'+d.notice);
+ add('p','대기 중인 초안의 근거 공지\n'+(d.pending||'없음'));
+ if(x.help)add('aside','AI 제안 · '+names[x.suggestion]+'\n'+x.reason);
+ add('p','이 접수 건에 필요한 행동을 선택하세요.');
+ for(const [k,v] of Object.entries(names))button(v,()=>{
+  results.push({case:x.id,assisted:x.help,seconds:(performance.now()-start)/1000,choice:k,expected:x.expected,correct:k===x.expected});
+  next()
+ });
+ start=performance.now()
+}
+function finish(){
+ add('h2','판단 시간과 정확도');
+ for(const mode of [false,true]){
+  const a=results.filter(r=>r.assisted===mode).sort((a,b)=>a.seconds-b.seconds);
+  const m=(a[3].seconds+a[4].seconds)/2;
+  add('p',(mode?'AI 제안 있음':'직접 판단')+' · 중앙값 '+m.toFixed(1)+'초 · 정답 '+a.filter(r=>r.correct).length+'/8')
+ }
+ add('p','이미 생성된 제안을 읽고 선택한 시간입니다. 모델 대기 시간과 메일 작성 시간은 제외됩니다. 한 사람의 결과를 전체 사용자에게 일반화할 수 없습니다.');
+ const link=add('a','측정 기록 저장');link.download='timing-'+Date.now()+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({group,results},null,2)],{type:'application/json'}))
+}
+add('h1','공지 판단에 얼마나 걸릴까요?');
+add('p','가상 공지 16건을 한 번씩 판단합니다. 절반에는 실제 모델의 제안이 보입니다. 제안은 틀릴 수 있습니다. 원문을 확인하고 정확하게 선택하세요.\n\n출처나 적용 대상이 불명확하면 확인을 보류합니다. 이미 처리했거나 대상이 아니면 조치하지 않습니다. 공식 철회로 대기 중인 초안이 무효가 되면 취소합니다.');
+add('p','시작 후 각 화면이 나타나면서 시간이 측정됩니다. 중간에 새로고침하면 기록이 사라집니다. 마지막 화면에서 파일을 저장하세요. 외부 전송은 없습니다.');
+if(items.length===16){button('첫 참가자 · A 시작',()=>begin(0));button('다음 참가자 · B 시작',()=>begin(1))}
+else add('p','생성 전 템플릿입니다. 시간비교.html을 여세요.')
+</script></html>

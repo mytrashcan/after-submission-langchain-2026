@@ -1,0 +1,23 @@
+{
+  "name": "LAB-72 · 공지 7차",
+  "input": {
+    "receipt": {
+      "id": "LAB-72",
+      "type": "팀",
+      "form": "v1"
+    },
+    "revision": 7,
+    "notice": "기접수 팀은 12월 23일 15시까지 동의서 v2를 이메일로 보내야 합니다.",
+    "source": "공식",
+    "pending": null
+  },
+  "status": "silent",
+  "reason": "이미 확인한 공지보다 이전 버전입니다.",
+  "proposal": null,
+  "relation": null,
+  "tools": [],
+  "review_copy": "",
+  "sent": false,
+  "model": null,
+  "closes_hold": false
+}

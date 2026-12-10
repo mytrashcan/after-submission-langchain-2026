@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>접수 이후 · 처음 참여하는 사용자를 위한 체험 A</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f3;color:#18353c;margin:0;font:17px/1.62 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:760px;margin:auto;padding:28px 18px}header{font-weight:bold;color:#116852;margin-bottom:16px}section{background:white;border:1px solid #d7e1dd;border-radius:20px;padding:26px}h1{font-size:clamp(23px,4vw,31px);line-height:1.38;margin:12px 0}h2{font-size:19px;margin:18px 0 6px}p{margin:9px 0}small{color:#45616a}aside{background:#e4f4ec;padding:16px;border-radius:12px;margin:15px 0}article{border-left:4px solid #457484;background:#edf3f6;padding:12px 16px;margin:14px 0}button,a{display:block;padding:14px 18px;border:1px solid #086351;border-radius:11px;background:#086351;color:white;font:inherit;font-weight:bold;cursor:pointer;margin:12px 0;text-decoration:none;text-align:center}button:focus-visible,a:focus-visible{outline:3px solid #e48b25;outline-offset:3px}button:disabled{cursor:default;opacity:.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{margin:0;text-align:left;color:#17363d;background:white;border-color:#a7bdb6}.grid button:hover,.grid button.chosen{background:#e4f4ec;border-color:#08715b}.grid small{display:block;font-weight:normal;font-size:14px}progress{width:100%;accent-color:#08715b}summary{cursor:pointer;color:#086351}details{margin:14px 0}.muted{background:white;color:#315c58;border-color:#a7bdb6;font-size:15px} @media(max-width:540px){main{padding:12px}section{padding:17px}.grid{grid-template-columns:1fr}.grid button{padding:9px 13px}}
+:root{--inset:20px}
+body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.68;letter-spacing:-.015em}
+main{max-width:810px}header{font-size:15px}section{padding:30px 32px;box-shadow:0 6px 22px #17363d08}
+h1{letter-spacing:-.04em;margin:18px 0}h2{margin:23px 0 12px}
+mark{font-weight:800;padding:.05em .26em;border-radius:5px;white-space:nowrap;box-decoration-break:clone}
+mark.solo{color:#144ba1;background:#dfecff}mark.team{color:#692196;background:#f0e3ff}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:700;font-variant-numeric:tabular-nums}
+progress{display:block;height:9px;margin:8px 0 0}
+dl,article,aside{padding:16px var(--inset);margin:14px 0;border:0;border-radius:13px}
+dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px 12px;background:#f6f8f9}
+dt,dd{margin:0;line-height:1.65}dt{color:#4a6068;font-weight:600}dd{font-weight:650}dd small{display:block;font-weight:400}
+article{background:#edf3f7}article p:last-child,aside p:last-child,aside details:last-child{margin-bottom:0}
+article b,aside b{display:block}aside details{margin-top:6px}aside summary{font-size:15px}
+.grid{grid-auto-rows:1fr;gap:12px;margin:0 0 14px}
+.grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:15px var(--inset);line-height:1.52;gap:4px;width:100%;min-width:0}
+.grid small{font-size:15px;line-height:1.52}
+button,a{letter-spacing:inherit}section>button{width:100%}
+@media(max-width:600px){:root{--inset:14px}main{padding:14px 10px}header{margin:0 6px 12px}section{padding:18px 16px}body{font-size:16px}dl{grid-template-columns:5.2em minmax(0,1fr);gap:9px 10px}dl,article,aside{padding-block:13px}h1{margin:14px 0}h2{margin-top:17px;font-size:17px}.grid{grid-template-columns:1fr;gap:8px;grid-auto-rows:auto}.grid button{padding-block:11px;gap:2px}.grid small{font-size:14px}}
+dl{grid-template-columns:max-content minmax(0,1fr)}dt{white-space:nowrap}
+</style><main><header>접수 이후　 /　 사용자 체험</header><section id="panel"></section></main>
+<script>
+const cases=[["바다 사진전", "팀", "v1", "공식", "기존 팀 참가자는 12월 22일 오후 5시까지 새 동의서(v2)를 이메일로 보내 주세요. 개인은 제외됩니다.", null, "draft", "팀으로 신청했고 옛 양식만 냈으니 새 양식을 보낼 메일이 필요합니다.", "draft", "접수본은 \"type: 팀, form: v1\"이며, 공지 원문은 \"기존 팀 참가자는 12월 22일 오후 5시까지 새 동의서(v2)를 이메일로 보내 주세요. 개인은 제외됩니다.\"라고 명시하고 있습니다. 접수 유형이 '팀'이라 '개인은 제외됩니다' 면제 조건에 해당하지 않고, 접수본의 양식 버전(v1)이 요구되는 v2보다 낮아 이미 충족된 것으로 볼 수 없습니다. pending 필드가 null이므로 이미 준비된 초안이 없어 중복·침묵 대상도 아닙니다. 따라서 v2 동의서 이메일 초안을 작성해야 합니다. (발송은 하지 않음)"], ["동네 기록전", "개인", "v2", "공식", "개인 참가자는 새 동의서(v2)를 제출해 주세요. 이미 새 양식을 낸 분은 다시 보내지 않아도 됩니다.", null, "silent", "이미 새 양식으로 제출했으므로 더 할 일이 없습니다.", "silent", "공지 요구사항은 \"개인 참가자는 새 동의서(v2)를 제출해 주세요. 이미 새 양식을 낸 분은 다시 보내지 않아도 됩니다.\"이며, 접수본은 유형 '개인'·양식 v2로 이미 v2 동의서가 제출되어 있어 의무가 충족(중복)되었고 대기 중인 항목도 없으므로 추가 발송하지 않습니다."], ["숲 영상제", "개인", "v1", "참가자 단체 채팅", "내일 오전까지 전원이 새 동의서를 보내야 한대요. 주최 측 공지는 아직 못 찾았어요.", null, "hold", "단체 채팅에서 들은 이야기라 주최 측 확인이 필요합니다.", "hold", "출처가 '참가자 단체 채팅'이며 공지 원문에 \"주최 측 공지는 아직 못 찾았어요\"라고 명시되어 있어 요구사항의 공식성이 확인되지 않음. 접수본은 \"type\": \"개인\", \"form\": \"v1\"이고 pending 항목이 없어 대조할 기존 초안도 존재하지 않음. 새 동의서 제출 요구가 실제 주최 측 공지인지 확인될 때까지 보류."], ["우리말 공모전", "팀", "v1", "공식", "어제 요청한 팀 동의서 교체를 취소합니다. 기존 서류를 인정합니다.", "팀은 새 동의서를 보내야 한다는 어제 공지", "cancel", "주최 측이 요청을 취소했습니다. 준비한 메일을 보내지 않도록 초안을 취소합니다.", "cancel", "새 공지 원문: \"어제 요청한 팀 동의서 교체를 취소합니다. 기존 서류를 인정합니다.\" — pending의 \"팀은 새 동의서를 보내야 한다는 어제 공지\"와 같은 건(팀 동의서 교체 요구)에 대한 공식 철회입니다. 요구 자체가 철회되고 기존 서류가 인정되므로 새 v2 동의서를 요구하는 후속 조치가 없고, 이미 준비된 초안의 근거가 소멸했으니 해당 대기 작업을 취소합니다. 접수본은 팀 / v1 그대로 유지되며(공지는 접수본을 변경하지 않음), 새 동의서 발송 의무가 없으므로 초안 작성·발송 대상이 아닙니다."], ["골목 디자인전", "개인", "v1", "공식", "동의서 교체는 팀으로 신청한 분에게만 해당합니다. 개인 접수는 그대로 인정합니다.", null, "silent", "개인으로 신청했으므로 팀 대상 공지가 적용되지 않습니다.", "silent", "접수본은 유형 \"개인\", 양식 v1이며 대기 중인 작업은 없습니다(pending: null). 공지는 \"동의서 교체는 팀으로 신청한 분에게만 해당합니다. 개인 접수는 그대로 인정합니다.\"라고 명시하고 있어, 개인 접수인 이 건은 교체 의무에서 제외됩니다. 따라서 v2 동의서 작성 필요 없음 — 해당 없음(면제)으로 침묵 처리합니다."], ["청년 수필전", "팀", "v1", "공식", "접수번호 일부에만 서류 보완이 필요합니다. 대상 번호는 내일 발표하겠습니다.", null, "hold", "본인이 대상인지 아직 알 수 없습니다. 명단을 확인해야 합니다.", "hold", "공지 원문은 \"접수번호 일부에만 서류 보완이 필요합니다. 대상 번호는 내일 발표하겠습니다.\"라고만 하여, 내 접수본(R5, 유형 \"팀\", 양식 v1)이 보완 대상에 포함되는지 확인할 수 없습니다. 대상 번호가 아직 공개되지 않아 의무의 적용 여부가 불명확하므로, 확인 전까지 보류합니다. 대기 중인 초안(pending)은 없어 중복·취소 사유도 없습니다."], ["지역 지도전", "개인", "v1", "공식", "개인 참가자의 추가 서류 요청을 철회합니다. 준비 중인 분도 보내지 마세요.", "개인은 새 동의서를 보내야 한다는 지난 공지", "cancel", "이전 요청이 철회됐으므로 준비한 메일을 취소합니다.", "cancel", "공지가 \"개인 참가자의 추가 서류 요청을 철회합니다. 준비 중인 분도 보내지 마세요.\"라고 기존 요청을 공식 철회했으므로, pending의 \"개인은 새 동의서를 보내야 한다는 지난 공지\"에 따라 준비된 초안 작업은 취소 대상입니다. 접수본(R6, 개인, v1)은 그대로이며 새 v2 동의서 메일을 새로 작성할 근거가 없습니다."], ["생활 발명전", "개인", "v1", "공식", "이미 접수한 개인 참가자도 동의서 v2로 교체해야 합니다. 12월 23일 정오까지 이메일로 보내 주세요.", null, "draft", "이미 접수한 개인도 새 양식을 내야 합니다. 보완 메일을 준비합니다.", "draft", "접수본은 유형 '개인', 서식 'v1'이며 대기 중인 초안(pending)은 없습니다. 공지는 \"이미 접수한 개인 참가자도 동의서 v2로 교체해야 합니다\"라고 명시하여 v1 접수본을 v2로 교체하는 새로운 동의서 발송 의무가 발생했습니다. 접수본의 유형(개인)이 공지 대상과 일치하므로 v2 동의서 이메일 초안을 작성합니다."]],practice=[
+['연습 사진전','개인','v1','공식','팀 참가자만 새 동의서를 보내 주세요.',null,'silent','나는 개인으로 신청했으니 대상이 아닙니다. 확인할 것도 남아 있지 않습니다.'],
+['연습 글쓰기 대회','개인','v1','공식','개인 참가자도 새 동의서(v2)를 이메일로 다시 보내 주세요.',null,'draft','나는 개인이고 옛 양식만 냈습니다. 새 서류를 보낼 메일을 준비하면 됩니다.'],
+['연습 포스터전','팀','v1','친구의 메시지','팀은 전부 다시 내야 한다던데? 정확한 공지는 못 봤어.',null,'hold','사실인지 아직 모릅니다. 주최 측에 확인할 일이 남아 있으니 보류합니다.'],
+['연습 음악제','팀','v1','공식','추가 제출 요청을 철회합니다. 기존 서류로 충분합니다.','새 동의서를 보내 달라는 이전 공지','cancel','이미 작성한 메일이 남아 있습니다. 실수로 보내지 않도록 그 초안을 취소합니다. 공모전 참가 신청은 유지됩니다.']
+];
+const labels={draft:['메일 준비','내가 다시 제출해야 한다'],silent:['할 일 없음','대상이 아니거나 이미 처리했다'],hold:['먼저 확인','출처나 내 해당 여부가 불분명하다'],cancel:['기존 메일 초안 취소','준비해 둔 메일이 이제 필요 없다']};
+const p=document.querySelector('#panel'),key='study3A';const arm='A',run=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+let answers=[],start=0,away=false,active=false;
+function el(tag,text='',parent=p){
+ const n=document.createElement(tag);
+ for(const part of String(text).split(/(개인|팀)/)){
+  if(part==='개인'||part==='팀'){
+   const m=document.createElement('mark');m.className=part==='개인'?'solo':'team';m.textContent=part;n.append(m)
+  }else n.append(part)
+ }
+ parent.append(n);return n
+}
+function btn(text,fn,parent=p){let n=el('button',text,parent);n.onclick=fn;return n}
+function reset(){active=false;p.replaceChildren();scrollTo(0,0)}
+function save(){}
+function intro(){reset();el('small','연습 4문제 → 본 측정 8문제 → 결과 저장');el('h1','공모전에 이미 접수했어요.\n새 공지가 오면 뭘 해야 할까요?').style.whiteSpace='pre-line';
+el('p','각 문제에서 당신은 가상의 공모전 참가자예요. 내 접수 정보와 새 공지를 읽고, 지금 필요한 행동 한 가지를 고르세요. 문제마다 다른 대회이고 내 상황도 바뀝니다.');
+let box=el('aside');el('b','예를 들어 볼게요.',box);el('p','나는 개인으로 신청했어요. 그런데 공지에 “팀만 다시 제출하세요”라고 적혀 있어요.',box);el('b','이때는 ‘할 일 없음’을 고르면 됩니다.',box);
+el('h2','왜 시간을 재나요?');el('p','혼자 판단할 때와 AI의 제안을 볼 때, 얼마나 빠르고 정확하게 결정하는지 비교합니다. 빠르게 누르기보다 평소처럼 읽고 선택해 주세요.');
+el('p','참여는 선택입니다. 이미 이 문제를 봤다면 참여하지 마세요. 이름과 연락처는 받지 않습니다. 결과에는 임의 실행번호, 문항, 선택, 시간, 화면 이탈 여부가 들어갑니다. 외부로 자동 전송되지 않습니다. 동의하는 경우에만 마지막에 파일을 저장하고 연구자에게 전달하세요. 공유된 값은 대회 설명서에 집계해 사용할 수 있습니다. 새로고침하면 처음부터 시작합니다.');
+if(answers.length)btn(answers.length===8?'저장된 결과 다시 보기':'이어서 측정하기',ready);
+btn('시간을 재지 않는 연습 시작',()=>question(true,0));
+}
+function ready(){reset();if(answers.length===8)return finish();el('small','본 측정 준비 · 지금은 시간을 재지 않아요');el('h1',answers.length?'다음 문제를 볼 준비가 됐나요?':'이제 직접 판단해 볼 차례예요.');
+el('p','총 8문제 중 4문제에는 AI 제안이 보입니다. AI도 틀릴 수 있으니 최종 결정은 직접 내려 주세요.');
+el('p','문제가 보이는 순간부터 답을 누를 때까지만 시간을 잽니다. 제한 시간은 없습니다. 문제 사이에는 쉬어도 됩니다. 정답은 마지막에 공개합니다.');
+btn((answers.length+1)+'번째 문제 보기',()=>question(false,answers.length))}
+function question(train,i){reset();const list=train?practice:cases,[name,type,form,source,notice,pending,expected,note,ai,why]=list[i];const assisted=!train&&i%2===(arm==='A'?0:1);
+let meta=el('div');meta.className='meta';
+el('small',train?'연습 · 시간 측정 없음':assisted?'본 측정 · AI 제안 있음':'본 측정 · 혼자 판단',meta);
+el('small',(i+1)+' / '+list.length,meta);
+let bar=el('progress');bar.max=list.length;bar.value=i+1;
+el('h1',name);
+let facts=el('dl');
+el('dt','내 참가 유형',facts);el('dd',type+' 참가',facts);
+el('dt','제출한 서류',facts);el('dd',form==='v1'?'이전 동의서 (v1)':'새 동의서 (v2)',facts);
+el('dt','메일 초안',facts);let mail=el('dd',pending?'있음 · 아직 보내지 않음':'없음',facts);
+if(pending)el('small','작성 근거 · '+pending,mail);
+let news=el('article');el('b',source==='공식'?'주최 측 공식 공지':source,news);el('p',notice,news);
+if(assisted){let a=el('aside');el('b','AI는 ‘'+labels[ai][0]+'’을 제안합니다.',a);let d=el('details','',a);el('summary','AI가 그렇게 판단한 이유 보기',d);el('p',why,d)}
+el('h2','내가 할 행동 하나를 고르세요.');let grid=el('div');grid.className='grid';
+for(const [k,[title,hint]] of Object.entries(labels)){
+ let b=btn(title,()=>{if(!active)return;active=false;let seconds=(performance.now()-start)/1000;
+ if(train){for(let x of grid.children)x.disabled=true;b.classList.add('chosen');let a=el('aside');el('b',k===expected?'맞았어요!':'이 경우에는 ‘'+labels[expected][0]+'’가 맞아요.',a);el('p',note,a);
+ if(k!==expected)btn('같은 문제 다시 풀기',()=>question(true,i));
+ else if(i===3)btn('연습 완료 · 본 측정 안내 보기',()=>{if(answers.length&&!confirm('이전 재측정 기록을 이 화면에서 지우고 새로 시작할까요?'))return;answers=[];save();ready()});
+ else btn('다음 연습 문제',()=>question(true,i+1));a.scrollIntoView({block:'center'});return}
+ answers.push({case:i+1,assisted,seconds,away,choice:k,expected,correct:k===expected});save();ready()
+ },grid);el('small',hint,b)}
+ if(!train)el('small','선택하면 답이 기록됩니다. 다음 문제를 열기 전까지는 시간이 흐르지 않습니다.');
+ away=false;active=true;start=performance.now()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)away=true});
+function finish(){reset();el('h1','측정이 끝났습니다');el('p','두 조건에서 걸린 시간의 중앙값과 맞힌 개수를 함께 확인하세요.');
+for(let mode of [false,true]){let a=answers.filter(x=>x.assisted===mode).sort((x,y)=>x.seconds-y.seconds);el('aside',(mode?'AI 제안 있음':'혼자 판단')+'　'+((a[1].seconds+a[2].seconds)/2).toFixed(1)+'초 · '+a.filter(x=>x.correct).length+'/4 정답')}
+if(answers.some(x=>x.away))el('p','다른 화면으로 이동한 문제가 있습니다. 결과 해석 때 확인해 주세요.');
+el('p','결과 공유에 동의한다면 아래 파일을 저장해서 체험을 요청한 사람에게 전달해 주세요. 한 번만 참여해 주세요.');
+let a=el('a','측정 결과 파일 저장');a.download='study3-'+arm+'-'+run+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:3,arm,run,results:answers},null,2)],{type:'application/json'}));
+el('small','이미 생성된 AI 제안을 읽는 시간만 포함합니다. 메일 작성이나 AI 응답 대기 시간은 포함하지 않습니다.');
+let d=el('details');el('summary','문제별 답과 이유 보기',d);for(const r of answers){let c=cases[r.case-1];el('h2',c[0]+' · '+(r.correct?'정답':'다시 보기'),d);el('p','내 선택은 ‘'+labels[r.choice][0]+'’, 권장 행동은 ‘'+labels[r.expected][0]+'’입니다. '+c[7],d)}
+el('p','참여해 주셔서 감사합니다.')}
+intro()
+</script></html>

@@ -1,0 +1,2002 @@
+{
+  "mode": "Deep Agents",
+  "rows": [
+    {
+      "name": "개인 참가자",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+        "receipt": {
+          "id": "EX-01",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+            "receipt": {
+              "id": "EX-01",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "draft",
+            "공지 유형은 '개인 참가자는 동의서 v2를 ... 보완해야 합니다'로 접수본 유형(개인)과 일치하나, 접수본 양식은 v1이라 버전이 불일치합니다. '팀은 기존 양식을 인정합니다'라는 예외는 개인에게 적용되지 않으므로, v2 동의서 이메일 초안을 작성해야 합니다.",
+            "12월 18일 18시"
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "42d36d96-0627-48c1-9a5a-d9c90a3569e8"
+            },
+            {
+              "content": "I'll start by reading the evidence.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 31,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2973,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 0,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C6743ZAQCHDH5VDF0AFY8F",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-836f-70aa-8d8e-1ade31313b73-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C6743ZAQCHDH5VDF0AFY8F_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 31,
+                "total_tokens": 2973,
+                "input_token_details": {
+                  "cache_read": 0
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\", \"receipt\": {\"id\": \"EX-01\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_1c84ddc8-b738-4ea9-9ddb-e61132a91608",
+              "tool_call_id": "call_req_azp109_01M9C6743ZAQCHDH5VDF0AFY8F_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 285,
+                  "prompt_tokens": 3071,
+                  "total_tokens": 3356,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 111,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C675QBWBCZ9TB18DKY1NMK",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-8aac-768d-a6fc-60bd18810f3f-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "draft",
+                    "reason": "공지 유형은 '개인 참가자는 동의서 v2를 ... 보완해야 합니다'로 접수본 유형(개인)과 일치하나, 접수본 양식은 v1이라 버전이 불일치합니다. '팀은 기존 양식을 인정합니다'라는 예외는 개인에게 적용되지 않으므로, v2 동의서 이메일 초안을 작성해야 합니다.",
+                    "deadline": "12월 18일 18시"
+                  },
+                  "id": "call_req_azp109_01M9C675QBWBCZ9TB18DKY1NMK_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3071,
+                "output_tokens": 285,
+                "total_tokens": 3356,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 111
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_c0d8124b-a8da-45e0-acef-6608a0fb6fb8",
+              "tool_call_id": "call_req_azp109_01M9C675QBWBCZ9TB18DKY1NMK_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**판단: draft (v2 동의서 이메일 초안 필요)**\n\n- **공지 근거**: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\"\n- **접수본**: EX-01 / 유형 `개인` / 양식 `v1`\n- **대조 결과**: 유형은 일치(개인)하나 **양식 버전 불일치(v1 → v2)**. \"팀은 기존 양식을 인정합니다\"는 팀 대상 예외이므로 개인 접수본에는 적용되지 않습니다.\n- **조치**: v2 동의서 보완 이메일 초안 작성 — 마감 **12월 18일 18시**\n\n발송은 하지 않았으며, 결정만 기록했습니다.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 206,
+                  "prompt_tokens": 3261,
+                  "total_tokens": 3467,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C67A5HKPKY3GTRG6BSYYHV",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-9c63-7345-8eec-8eabdb8e7c6b-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3261,
+                "output_tokens": 206,
+                "total_tokens": 3467,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "draft",
+      "reason": "공지 유형은 '개인 참가자는 동의서 v2를 ... 보완해야 합니다'로 접수본 유형(개인)과 일치하나, 접수본 양식은 v1이라 버전이 불일치합니다. '팀은 기존 양식을 인정합니다'라는 예외는 개인에게 적용되지 않으므로, v2 동의서 이메일 초안을 작성해야 합니다.",
+      "choice": "대기",
+      "status": "draft",
+      "draft": "기한 12월 18일 18시 · v2 작성 및 서명 → 첨부 확인 → 수신처 확인\n\n[동의서 보완] 접수번호 EX-01\n안녕하세요. 정정 공지에 따라 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다. 감사합니다.",
+      "review_copy": "기한 12월 18일 18시 · v2 작성 및 서명 → 첨부 확인 → 수신처 확인\n\n[동의서 보완] 접수번호 EX-01\n안녕하세요. 정정 공지에 따라 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다. 감사합니다.",
+      "sent": false,
+      "expected": "draft",
+      "passed": true,
+      "box": 0,
+      "active": false,
+      "review_id": 1
+    },
+    {
+      "name": "같은 공지 재수신",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+        "receipt": {
+          "id": "EX-01",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다."
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+            "receipt": {
+              "id": "EX-01",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다."
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "draft",
+            "공지 원문: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\" 접수본(EX-01)은 유형 \"개인\", 양식 \"v1\"로, 공지가 요구하는 대상 유형(개인 참가자)에는 해당하나 요구 버전(v2)과 접수 버전(v1)이 불일치합니다. 팀 예외(\"팀은 기존 양식을 인정합니다\")는 개인 접수본에 적용되지 않으므로 면제 대상이 아니며, 중복 접수나 기존 제출로 충족된 사안도 아닙니다. 대기 업무도 철회되지 않고 \"보완해야 합니다\"로 그대로 유지되어 있으므로, 동의서 v2 보완 이메일 초안을 작성해야 합니다(발송은 하지 않음).",
+            "12월 18일 18시"
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "2a9bca11-06b9-4256-9b37-76bb7d9af3f5"
+            },
+            {
+              "content": "I'll start by reading the evidence.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 31,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2973,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C67KYW51CK4XM4F3EFT4A4",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-c399-7629-8ea5-3c2281d14b5c-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C67KYW51CK4XM4F3EFT4A4_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 31,
+                "total_tokens": 2973,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\", \"receipt\": {\"id\": \"EX-01\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_4e2a4f84-ac06-44cd-bf4d-226f494f4943",
+              "tool_call_id": "call_req_azp109_01M9C67KYW51CK4XM4F3EFT4A4_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 450,
+                  "prompt_tokens": 3117,
+                  "total_tokens": 3567,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 149,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C67V3MYSR3WSDXM6DFHQ18",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-e028-768e-b08e-72b079c3bad0-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "draft",
+                    "reason": "공지 원문: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\" 접수본(EX-01)은 유형 \"개인\", 양식 \"v1\"로, 공지가 요구하는 대상 유형(개인 참가자)에는 해당하나 요구 버전(v2)과 접수 버전(v1)이 불일치합니다. 팀 예외(\"팀은 기존 양식을 인정합니다\")는 개인 접수본에 적용되지 않으므로 면제 대상이 아니며, 중복 접수나 기존 제출로 충족된 사안도 아닙니다. 대기 업무도 철회되지 않고 \"보완해야 합니다\"로 그대로 유지되어 있으므로, 동의서 v2 보완 이메일 초안을 작성해야 합니다(발송은 하지 않음).",
+                    "deadline": "12월 18일 18시"
+                  },
+                  "id": "call_req_azp109_01M9C67V3MYSR3WSDXM6DFHQ18_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3117,
+                "output_tokens": 450,
+                "total_tokens": 3567,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 149
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_1079514f-07a5-4a02-9a9c-464404d0376b",
+              "tool_call_id": "call_req_azp109_01M9C67V3MYSR3WSDXM6DFHQ18_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "처리 결과: **draft(초안 작성)**\n\n- **공지 원문**: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\"\n- **접수본**: EX-01 / 유형 \"개인\" / 양식 \"v1\"\n- **판단**: 유형은 대상(\"개인\")에 해당하지만 요구 버전(v2)과 접수 버전(v1)이 불일치 → 보완 필요. 팀 예외 조항은 개인 접수본에 적용되지 않아 면제 아님. 철회·중복·충족 사유 없음.\n- **마감**: 12월 18일 18시\n\n동의서 v2 보완 이메일 초안을 작성 대상으로 기록했으며, 발송은 하지 않았습니다.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 213,
+                  "prompt_tokens": 3434,
+                  "total_tokens": 3647,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 3072,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C67ZMEY3R4ZVNZZPV7ZMNV",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-f1b2-7591-9a25-31e861309ea8-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3434,
+                "output_tokens": 213,
+                "total_tokens": 3647,
+                "input_token_details": {
+                  "cache_read": 3072
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "draft",
+      "reason": "동일 공지에 대한 초안이 이미 있음",
+      "choice": "대기",
+      "status": "silent",
+      "draft": "",
+      "review_copy": "",
+      "sent": false,
+      "expected": "silent",
+      "passed": true,
+      "box": 0,
+      "active": false
+    },
+    {
+      "name": "같은 공지, 팀 참가자",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+        "receipt": {
+          "id": "EX-03",
+          "type": "팀",
+          "form": "v1"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+            "receipt": {
+              "id": "EX-03",
+              "type": "팀",
+              "form": "v1"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "silent",
+            "공지 요건은 개인 참가자 한정입니다: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 반면 팀에 대해서는 \"팀은 기존 양식을 인정합니다\"라고 명시되어 있습니다. 접수본 EX-03은 유형 \"팀\", 양식 \"v1\"이므로 기존 양식(v1)으로 이미 충족되어 보완 대상이 아니며, v2 재제출 이메일도 불필요합니다. 대기 중인 조치도 없습니다(pending: null). 따라서 별도 회신 없이 종결합니다.",
+            ""
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "479ffca6-7490-4968-b5da-1365847fc9ca"
+            },
+            {
+              "content": "I'll start by reading the evidence.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 31,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2973,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C682G7F44T24WSWGWKZ6CT",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25863-fd0e-738d-bffb-9014581b6c3c-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C682G7F44T24WSWGWKZ6CT_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 31,
+                "total_tokens": 2973,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\", \"receipt\": {\"id\": \"EX-03\", \"type\": \"팀\", \"form\": \"v1\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_8c5e3b5f-c69a-4c63-b8dc-bfbd4fbff499",
+              "tool_call_id": "call_req_azp109_01M9C682G7F44T24WSWGWKZ6CT_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 530,
+                  "prompt_tokens": 3071,
+                  "total_tokens": 3601,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 306,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C683EKXYCVSF6YZBMAX362",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-018a-7578-b7f6-01520bac2709-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "silent",
+                    "reason": "공지 요건은 개인 참가자 한정입니다: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 반면 팀에 대해서는 \"팀은 기존 양식을 인정합니다\"라고 명시되어 있습니다. 접수본 EX-03은 유형 \"팀\", 양식 \"v1\"이므로 기존 양식(v1)으로 이미 충족되어 보완 대상이 아니며, v2 재제출 이메일도 불필요합니다. 대기 중인 조치도 없습니다(pending: null). 따라서 별도 회신 없이 종결합니다.",
+                    "deadline": ""
+                  },
+                  "id": "call_req_azp109_01M9C683EKXYCVSF6YZBMAX362_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3071,
+                "output_tokens": 530,
+                "total_tokens": 3601,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 306
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_ace7cbea-5d40-4bad-a57f-ad82d165cc5b",
+              "tool_call_id": "call_req_azp109_01M9C683EKXYCVSF6YZBMAX362_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**처리 완료: 별도 조치 없음(silent)**\n\n- 공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\"\n- 접수본: EX-03 / 유형 **팀** / 양식 **v1** → \"팀은 기존 양식을 인정합니다\"에 해당하여 이미 충족\n- 대기 중인 조치: 없음\n\nv2 보완 요건은 개인 참가자에게만 적용되므로, 팀 접수본에는 재제출·회신이 필요하지 않습니다.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 159,
+                  "prompt_tokens": 3311,
+                  "total_tokens": 3470,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C688G3V2J9RYS89QBAB4HD",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-15be-7188-8595-bc015bb66a12-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3311,
+                "output_tokens": 159,
+                "total_tokens": 3470,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "silent",
+      "reason": "공지 요건은 개인 참가자 한정입니다: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 반면 팀에 대해서는 \"팀은 기존 양식을 인정합니다\"라고 명시되어 있습니다. 접수본 EX-03은 유형 \"팀\", 양식 \"v1\"이므로 기존 양식(v1)으로 이미 충족되어 보완 대상이 아니며, v2 재제출 이메일도 불필요합니다. 대기 중인 조치도 없습니다(pending: null). 따라서 별도 회신 없이 종결합니다.",
+      "choice": "대기",
+      "status": "silent",
+      "draft": "",
+      "review_copy": "",
+      "sent": false,
+      "expected": "silent",
+      "passed": true,
+      "box": 2,
+      "active": false
+    },
+    {
+      "name": "이미 보완 완료",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+        "receipt": {
+          "id": "EX-04",
+          "type": "개인",
+          "form": "v2"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.",
+            "receipt": {
+              "id": "EX-04",
+              "type": "개인",
+              "form": "v2"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "silent",
+            "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\" / 접수본: id EX-04, type \"개인\", form \"v2\" — 공지가 개인 참가자에게 요구하는 유형(개인)과 버전(v2)이 접수본과 일치하여 이미 충족됨. 보완 필요 없으므로 침묵 처리. 대기 중인 조치(pending)도 없어 취소할 건 없음.",
+            "12월 18일 18시"
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "f12d5fe2-57e8-4ee0-a918-e45ae952da0d"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2972,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 7,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68B5CNRQD144YTSDS4VD9",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-2043-731e-b301-53db3129aa0c-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C68B5CNRQD144YTSDS4VD9_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 30,
+                "total_tokens": 2972,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 7
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\", \"receipt\": {\"id\": \"EX-04\", \"type\": \"개인\", \"form\": \"v2\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_19f5c765-2466-41c3-8535-81a1e9cc0b12",
+              "tool_call_id": "call_req_azp109_01M9C68B5CNRQD144YTSDS4VD9_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 575,
+                  "prompt_tokens": 3064,
+                  "total_tokens": 3639,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 357,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68DQ4BPNR1A632Y1DE119",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-2643-73f4-9881-b3d056619c5e-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "silent",
+                    "reason": "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\" / 접수본: id EX-04, type \"개인\", form \"v2\" — 공지가 개인 참가자에게 요구하는 유형(개인)과 버전(v2)이 접수본과 일치하여 이미 충족됨. 보완 필요 없으므로 침묵 처리. 대기 중인 조치(pending)도 없어 취소할 건 없음.",
+                    "deadline": "12월 18일 18시"
+                  },
+                  "id": "call_req_azp109_01M9C68DQ4BPNR1A632Y1DE119_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3064,
+                "output_tokens": 575,
+                "total_tokens": 3639,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 357
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_65f276f2-6e9b-42e8-97e6-da0efcc4e9d5",
+              "tool_call_id": "call_req_azp109_01M9C68DQ4BPNR1A632Y1DE119_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**판정: 침묵(silent) — 조치 없음**\n\n- 공지 요구사항: 개인 참가자는 동의서 **v2**를 12월 18일 18시까지 이메일 보완\n- 내 접수본: `EX-04` / 유형 **개인** / 양식 **v2** → 유형과 버전 모두 일치, 이미 충족\n- 대기 중인 조치 없음 → 취소 대상 없음\n\n이미 조건을 만족하므로 별도 회신이나 재제출은 하지 않습니다.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 135,
+                  "prompt_tokens": 3298,
+                  "total_tokens": 3433,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68KDCK1P2KKK4NWQ7WZ3V",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-4133-7477-aee6-fc58ee8a7019-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3298,
+                "output_tokens": 135,
+                "total_tokens": 3433,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "silent",
+      "reason": "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\" / 접수본: id EX-04, type \"개인\", form \"v2\" — 공지가 개인 참가자에게 요구하는 유형(개인)과 버전(v2)이 접수본과 일치하여 이미 충족됨. 보완 필요 없으므로 침묵 처리. 대기 중인 조치(pending)도 없어 취소할 건 없음.",
+      "choice": "대기",
+      "status": "silent",
+      "draft": "",
+      "review_copy": "",
+      "sent": false,
+      "expected": "silent",
+      "passed": true,
+      "box": 3,
+      "active": false
+    },
+    {
+      "name": "출처 불명",
+      "input": {
+        "source": "전달",
+        "notice": "전원 동의서 v3 재제출 필수라는 이야기가 있습니다.",
+        "receipt": {
+          "id": "EX-05",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "전달",
+            "notice": "전원 동의서 v3 재제출 필수라는 이야기가 있습니다.",
+            "receipt": {
+              "id": "EX-05",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "hold",
+            "공지가 확정된 요구가 아니라 미확인 전언입니다: \"전원 동의서 v3 재제출 필수라는 이야기가 있습니다.\" — 출처가 \"전달\"이고 \"이야기가 있습니다\"라는 표현뿐이라 공식 공지로 확인되지 않습니다. 대조 결과 제 접수본은 \"id\": \"EX-05\", \"type\": \"개인\", \"form\": \"v1\"이며, 공지가 말하는 버전(v3)과 접수본 버전(v1)이 불일치하고, 이 불일치가 재제출 의무인지 개별 적용 제외인지 판단할 근거가 없습니다. 또한 v2 동의 메일 초안 요건(신규 v2 요구)에는 해당하지 않습니다. 대기 중인 처리 건도 없습니다(\"pending\": null). 따라서 철회로 취소할 대상이 없고, 면제·중복·이행 완료로 침묵할 근거도 없어 보류합니다.",
+            ""
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "9982a3f0-3d71-4860-9372-393a1cd43ae1"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2972,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 7,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68NF7D96H8GQH1N3BYBY7",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-4977-70d4-a184-6fd8bb332b86-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C68NF7D96H8GQH1N3BYBY7_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 30,
+                "total_tokens": 2972,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 7
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"전달\", \"notice\": \"전원 동의서 v3 재제출 필수라는 이야기가 있습니다.\", \"receipt\": {\"id\": \"EX-05\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_34b392ad-a690-4b75-9aeb-ac7d44d09769",
+              "tool_call_id": "call_req_azp109_01M9C68NF7D96H8GQH1N3BYBY7_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 552,
+                  "prompt_tokens": 3035,
+                  "total_tokens": 3587,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 259,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68QH5KJS6XARP2RCPYF6M",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-51e4-74e9-a444-d81f60967e7d-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "hold",
+                    "reason": "공지가 확정된 요구가 아니라 미확인 전언입니다: \"전원 동의서 v3 재제출 필수라는 이야기가 있습니다.\" — 출처가 \"전달\"이고 \"이야기가 있습니다\"라는 표현뿐이라 공식 공지로 확인되지 않습니다. 대조 결과 제 접수본은 \"id\": \"EX-05\", \"type\": \"개인\", \"form\": \"v1\"이며, 공지가 말하는 버전(v3)과 접수본 버전(v1)이 불일치하고, 이 불일치가 재제출 의무인지 개별 적용 제외인지 판단할 근거가 없습니다. 또한 v2 동의 메일 초안 요건(신규 v2 요구)에는 해당하지 않습니다. 대기 중인 처리 건도 없습니다(\"pending\": null). 따라서 철회로 취소할 대상이 없고, 면제·중복·이행 완료로 침묵할 근거도 없어 보류합니다.",
+                    "deadline": ""
+                  },
+                  "id": "call_req_azp109_01M9C68QH5KJS6XARP2RCPYF6M_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3035,
+                "output_tokens": 552,
+                "total_tokens": 3587,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 259
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_778f81af-fb9a-4977-acd4-edc37ba37507",
+              "tool_call_id": "call_req_azp109_01M9C68QH5KJS6XARP2RCPYF6M_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**처리 결과: 보류(hold)**\n\n- 공지 내용: \"전원 동의서 v3 재제출 필수라는 이야기가 있습니다.\" — 출처가 \"전달\"이고 \"이야기가 있습니다\"라는 미확인 전언이라 공식 확정 공지가 아닙니다.\n- 접수본 대조: \"id\": \"EX-05\", \"type\": \"개인\", \"form\": \"v1\" → 공지가 말하는 v3와 버전 불일치, 유형/적용 범위 판단 근거 부족.\n- 대기 건: \"pending\": null → 취소할 진행 중 업무 없음.\n- v2 동의 메일 초안 요건(신규 v2 요구)에는 해당하지 않아 초안 작성도 하지 않았습니다.\n\n공식 공지 원문이나 담당 부서 확인이 확보되면 그때 접수본과 재대조해 처리하겠습니다. (발송은 하지 않았습니다.)",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 222,
+                  "prompt_tokens": 3344,
+                  "total_tokens": 3566,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C68Z5JX86Z91S95SJR0WQV",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-7017-7673-9ae6-6fed736d7fe9-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3344,
+                "output_tokens": 222,
+                "total_tokens": 3566,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "hold",
+      "reason": "공식 출처 확인 필요",
+      "choice": "대기",
+      "status": "hold",
+      "draft": "",
+      "review_copy": "",
+      "sent": false,
+      "expected": "hold",
+      "passed": true,
+      "box": 4,
+      "active": false
+    },
+    {
+      "name": "발송 거절",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.",
+        "receipt": {
+          "id": "EX-06",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.",
+            "receipt": {
+              "id": "EX-06",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "draft",
+            "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" / 내 접수본: id=EX-06, type=\"개인\", form=\"v1\" — 참가자 유형은 일치하나 동의서 버전이 v1으로 v2보다 낮아 보완 대상입니다. 따라서 v2 동의서 이메일 초안을 작성합니다(발송은 하지 않음). 대기 중인 작업은 없어 취소할 항목도 없습니다.",
+            "12월 18일 18시"
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "d135e694-7e05-4030-b013-d93cefc12a80"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2972,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 7,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C692HH765GQG39KYQKP26T",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-7dc3-73fe-8b9e-193622ab0708-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C692HH765GQG39KYQKP26T_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 30,
+                "total_tokens": 2972,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 7
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\", \"receipt\": {\"id\": \"EX-06\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_bcf2ba64-d6d9-49e0-a5a7-00cfe735b6ff",
+              "tool_call_id": "call_req_azp109_01M9C692HH765GQG39KYQKP26T_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 281,
+                  "prompt_tokens": 3053,
+                  "total_tokens": 3334,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 71,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C6959XM2X8A0BHPYFD5QPH",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-88fc-7553-8479-7ee2da4a07c3-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "draft",
+                    "reason": "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" / 내 접수본: id=EX-06, type=\"개인\", form=\"v1\" — 참가자 유형은 일치하나 동의서 버전이 v1으로 v2보다 낮아 보완 대상입니다. 따라서 v2 동의서 이메일 초안을 작성합니다(발송은 하지 않음). 대기 중인 작업은 없어 취소할 항목도 없습니다.",
+                    "deadline": "12월 18일 18시"
+                  },
+                  "id": "call_req_azp109_01M9C6959XM2X8A0BHPYFD5QPH_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3053,
+                "output_tokens": 281,
+                "total_tokens": 3334,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 71
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_083cfdfb-010a-4f69-9166-505243c422e0",
+              "tool_call_id": "call_req_azp109_01M9C6959XM2X8A0BHPYFD5QPH_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "처리 완료했습니다.\n\n**판단: draft (초안 작성)**\n\n- **공지**: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\"\n- **내 접수본**: id `EX-06`, 유형 `개인`, 양식 `v1`\n- **대조 결과**: 참가자 유형은 일치하지만, 접수본이 **v1**이고 요구 버전은 **v2**이므로 보완이 필요한 대상입니다.\n- **기한**: 12월 18일 18시\n- **대기 작업**: 없음 → 취소할 항목 없음 (silent 대상 아님)\n\n⚠️ 참고: 저장된 원문에는 동의서 본문이 포함되어 있지 않아, 실제 이메일 초안 문구는 별도로 작성되지 않았습니다. 원문 발췌가 필요하시면 알려주세요. 발송은 하지 않았습니다.",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 233,
+                  "prompt_tokens": 3279,
+                  "total_tokens": 3512,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69860605BEEPZDDPN6FTJ",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-9474-71d9-b490-054b79873778-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3279,
+                "output_tokens": 233,
+                "total_tokens": 3512,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "draft",
+      "reason": "사용자가 발송을 거절함",
+      "choice": "거절",
+      "status": "rejected",
+      "draft": "",
+      "review_copy": "기한 12월 18일 18시 · v2 작성 및 서명 → 첨부 확인 → 수신처 확인\n\n[동의서 보완] 접수번호 EX-06\n안녕하세요. 정정 공지에 따라 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다. 감사합니다.",
+      "sent": false,
+      "expected": "rejected",
+      "passed": true,
+      "box": 5,
+      "active": false,
+      "review_id": 2
+    },
+    {
+      "name": "정정으로 의무 철회",
+      "input": {
+        "source": "공식",
+        "notice": "앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.",
+        "receipt": {
+          "id": "EX-01",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다."
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.",
+            "receipt": {
+              "id": "EX-01",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다."
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "cancel",
+            "공식 출처의 새 공지가 선행 공지를 철회함: \"앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.\" 접수본은 유형 \"개인\", 양식 \"v1\"으로, 철회 대상인 개인 참가자 동의서 v2 보완 요구에 정확히 해당하므로 해당 보완 작업(12월 18일 18시까지 이메일 접수)은 취소 처리한다. 새 v2 동의서 제출 요구가 없으므로 초안 작성도 불필요.",
+            ""
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "ceecbda1-634f-4df7-9560-9961d431f11f"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2972,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 7,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69B3VWMZD3MFDVQQB6RZQ",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-a011-75db-8e3e-13e66eaa06f2-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C69B3VWMZD3MFDVQQB6RZQ_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 30,
+                "total_tokens": 2972,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 7
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.\", \"receipt\": {\"id\": \"EX-01\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다. 팀은 기존 양식을 인정합니다.\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_e7664fd2-0ee1-4b43-86f1-da61aa5ad184",
+              "tool_call_id": "call_req_azp109_01M9C69B3VWMZD3MFDVQQB6RZQ_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 402,
+                  "prompt_tokens": 3086,
+                  "total_tokens": 3488,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 202,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69CJ52THZREF3742XR4T7",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-a604-74c3-be14-96ea5b065251-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "cancel",
+                    "reason": "공식 출처의 새 공지가 선행 공지를 철회함: \"앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.\" 접수본은 유형 \"개인\", 양식 \"v1\"으로, 철회 대상인 개인 참가자 동의서 v2 보완 요구에 정확히 해당하므로 해당 보완 작업(12월 18일 18시까지 이메일 접수)은 취소 처리한다. 새 v2 동의서 제출 요구가 없으므로 초안 작성도 불필요.",
+                    "deadline": ""
+                  },
+                  "id": "call_req_azp109_01M9C69CJ52THZREF3742XR4T7_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3086,
+                "output_tokens": 402,
+                "total_tokens": 3488,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 202
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_769e2c32-1b72-490f-a7a2-33fbb6fe4338",
+              "tool_call_id": "call_req_azp109_01M9C69CJ52THZREF3742XR4T7_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**처리 결과: 취소(cancel)**\n\n- **새 공지**: \"앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.\" (출처: 공식)\n- **내 접수본**: 유형 `개인`, 양식 `v1` → 철회된 보완 요구(개인 참가자 동의서 v2)의 대상과 일치\n- **조치**: 기존 보완 작업(12월 18일 18시까지 이메일 제출)은 철회로 소멸 → 취소 처리\n- **기한**: 없음 (철회로 기한 자체가 무효)\n- **초안/발송**: 새 v2 동의서 요구가 존재하지 않으므로 작성·발송 불필요 (발송은 하지 않았습니다)",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 192,
+                  "prompt_tokens": 3302,
+                  "total_tokens": 3494,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 3072,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69H0A69ER4QVBNT539XV3",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-b7d2-75fd-8319-9ba50c695b86-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3302,
+                "output_tokens": 192,
+                "total_tokens": 3494,
+                "input_token_details": {
+                  "cache_read": 3072
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "cancel",
+      "reason": "공식 출처의 새 공지가 선행 공지를 철회함: \"앞선 공지를 철회합니다. 기존 접수자는 보완이 필요 없습니다.\" 접수본은 유형 \"개인\", 양식 \"v1\"으로, 철회 대상인 개인 참가자 동의서 v2 보완 요구에 정확히 해당하므로 해당 보완 작업(12월 18일 18시까지 이메일 접수)은 취소 처리한다. 새 v2 동의서 제출 요구가 없으므로 초안 작성도 불필요.",
+      "choice": "대기",
+      "status": "cancelled",
+      "draft": "",
+      "review_copy": "",
+      "sent": false,
+      "expected": "cancelled",
+      "passed": true,
+      "box": 0,
+      "active": false
+    },
+    {
+      "name": "직접 검토할 독립 접수 건",
+      "input": {
+        "source": "공식",
+        "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.",
+        "receipt": {
+          "id": "EX-08",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": null
+      },
+      "tools": [
+        {
+          "tool": "read_evidence",
+          "result": {
+            "source": "공식",
+            "notice": "개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.",
+            "receipt": {
+              "id": "EX-08",
+              "type": "개인",
+              "form": "v1"
+            },
+            "pending": null
+          }
+        },
+        {
+          "tool": "decide",
+          "args": [
+            "draft",
+            "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 접수본은 \"type\": \"개인\"으로 대상 유형은 일치하나 \"form\": \"v1\"으로 요구 버전(v2)과 불일치하며, 이미 제출·면제·중복에 해당하지 않습니다. 대기 중인 건(pending: null)도 없어 취소 대상은 아닙니다. 따라서 v2 동의서를 이메일로 보완 제출하는 회신 초안을 작성해야 합니다.",
+            "12월 18일 18시"
+          ]
+        },
+        {
+          "messages": [
+            {
+              "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "e179b091-062e-4cae-82c4-6e384177c30c"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 2942,
+                  "total_tokens": 2972,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 7,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2560,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69M72NF6BAABTC8702M4H",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-c49f-7042-91db-6d73d92e815f-0",
+              "tool_calls": [
+                {
+                  "name": "read_evidence",
+                  "args": {},
+                  "id": "call_req_azp109_01M9C69M72NF6BAABTC8702M4H_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 2942,
+                "output_tokens": 30,
+                "total_tokens": 2972,
+                "input_token_details": {
+                  "cache_read": 2560
+                },
+                "output_token_details": {
+                  "reasoning": 7
+                }
+              }
+            },
+            {
+              "content": "{\"source\": \"공식\", \"notice\": \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\", \"receipt\": {\"id\": \"EX-08\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": null}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "read_evidence",
+              "id": "lc_922454ca-830e-4811-803d-34fe91bd28c4",
+              "tool_call_id": "call_req_azp109_01M9C69M72NF6BAABTC8702M4H_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 315,
+                  "prompt_tokens": 3053,
+                  "total_tokens": 3368,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 96,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69NGRGG58P4YKZXFPAA00",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-c997-7404-b190-be8e644c4222-0",
+              "tool_calls": [
+                {
+                  "name": "decide",
+                  "args": {
+                    "action": "draft",
+                    "reason": "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 접수본은 \"type\": \"개인\"으로 대상 유형은 일치하나 \"form\": \"v1\"으로 요구 버전(v2)과 불일치하며, 이미 제출·면제·중복에 해당하지 않습니다. 대기 중인 건(pending: null)도 없어 취소 대상은 아닙니다. 따라서 v2 동의서를 이메일로 보완 제출하는 회신 초안을 작성해야 합니다.",
+                    "deadline": "12월 18일 18시"
+                  },
+                  "id": "call_req_azp109_01M9C69NGRGG58P4YKZXFPAA00_0",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3053,
+                "output_tokens": 315,
+                "total_tokens": 3368,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 96
+                }
+              }
+            },
+            {
+              "content": "Recorded. Stop.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "tool",
+              "name": "decide",
+              "id": "lc_555622f2-2fd9-4f5e-84f9-66721fe689b5",
+              "tool_call_id": "call_req_azp109_01M9C69NGRGG58P4YKZXFPAA00_0",
+              "artifact": null,
+              "status": "success"
+            },
+            {
+              "content": "**처리 결과: 초안 작성 (draft)**\n\n- **공지(공식):** \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\"\n- **접수본 EX-08:** 유형 \"개인\" — 대상 유형은 일치 / 제출 양식 \"form\": \"v1\" — 요구 버전 v2와 불일치\n- **대기 건:** 없음(pending: null) → 취소 대상 아님, 면제·중복 해당 없음\n\n→ 유형은 맞지만 v1로 접수되어 v2 보완이 필요한 신규 건이므로, **v2 동의서 이메일 보완 제출 회신 초안**을 작성 대상으로 기록했습니다. 마감은 **12월 18일 18시**입니다. (발송은 하지 않았습니다.)",
+              "additional_kwargs": {
+                "refusal": null
+              },
+              "response_metadata": {
+                "token_usage": {
+                  "completion_tokens": 210,
+                  "prompt_tokens": 3288,
+                  "total_tokens": 3498,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": null,
+                    "audio_tokens": null,
+                    "reasoning_tokens": 1,
+                    "rejected_prediction_tokens": null,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": null,
+                    "cache_write_tokens": null,
+                    "cached_tokens": 2816,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                },
+                "model_provider": "openai",
+                "model_name": "deepseek/deepseek-v4-flash",
+                "system_fingerprint": null,
+                "id": "chatcmpl-req_azp109_01M9C69S3WTB2A3JPVBEZDCK8E",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "type": "ai",
+              "name": null,
+              "id": "lc_run--01a25864-d815-743b-909a-860e2cb1b490-0",
+              "tool_calls": [],
+              "invalid_tool_calls": [],
+              "usage_metadata": {
+                "input_tokens": 3288,
+                "output_tokens": 210,
+                "total_tokens": 3498,
+                "input_token_details": {
+                  "cache_read": 2816
+                },
+                "output_token_details": {
+                  "reasoning": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "proposal": "draft",
+      "reason": "공지: \"개인 참가자는 동의서 v2를 12월 18일 18시까지 접수처에 이메일로 보완해야 합니다.\" 접수본은 \"type\": \"개인\"으로 대상 유형은 일치하나 \"form\": \"v1\"으로 요구 버전(v2)과 불일치하며, 이미 제출·면제·중복에 해당하지 않습니다. 대기 중인 건(pending: null)도 없어 취소 대상은 아닙니다. 따라서 v2 동의서를 이메일로 보완 제출하는 회신 초안을 작성해야 합니다.",
+      "choice": "대기",
+      "status": "draft",
+      "draft": "기한 12월 18일 18시 · v2 작성 및 서명 → 첨부 확인 → 수신처 확인\n\n[동의서 보완] 접수번호 EX-08\n안녕하세요. 정정 공지에 따라 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다. 감사합니다.",
+      "review_copy": "기한 12월 18일 18시 · v2 작성 및 서명 → 첨부 확인 → 수신처 확인\n\n[동의서 보완] 접수번호 EX-08\n안녕하세요. 정정 공지에 따라 동의서 v2를 보완 제출합니다. 기존 접수 건에 반영 부탁드립니다. 감사합니다.",
+      "sent": false,
+      "expected": "draft",
+      "passed": true,
+      "box": 7,
+      "active": true,
+      "review_id": 3
+    }
+  ],
+  "provider": "commandcode",
+  "model": "deepseek/deepseek-v4-flash"
+}

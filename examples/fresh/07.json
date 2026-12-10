@@ -1,0 +1,22 @@
+{
+  "name": "P-04 · 공지 1차",
+  "input": {
+    "receipt": {
+      "id": "P-04",
+      "type": "개인",
+      "form": "v1"
+    },
+    "revision": 1,
+    "notice": "접수번호 P-04는 동의서 v2를 12월 26일 16시까지 이메일로 보완해 주세요.",
+    "source": "공식",
+    "pending": "접수번호 P-04는 동의서 v2를 12월 26일 16시까지 이메일로 보완해 주세요."
+  },
+  "status": "silent",
+  "reason": "이미 확인한 공지보다 이전 버전입니다.",
+  "proposal": null,
+  "tools": [],
+  "review_copy": "",
+  "sent": false,
+  "model": null,
+  "closes_hold": false
+}

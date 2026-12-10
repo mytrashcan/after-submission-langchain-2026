@@ -1,0 +1,22 @@
+{
+  "name": "T-03 · 공지 1차",
+  "input": {
+    "receipt": {
+      "id": "T-03",
+      "type": "팀",
+      "form": "v1"
+    },
+    "revision": 1,
+    "notice": "기존 접수자 중 팀 대표만 동의서 v2를 12월 27일 14시까지 이메일로 보내야 합니다. 일반 팀원과 개인은 제외합니다.",
+    "source": "공식",
+    "pending": null
+  },
+  "status": "hold",
+  "reason": "팀 대표에게만 적용됩니다. 접수 정보에 대표 여부를 추가하세요.",
+  "proposal": null,
+  "tools": [],
+  "review_copy": "",
+  "sent": false,
+  "model": null,
+  "closes_hold": false
+}

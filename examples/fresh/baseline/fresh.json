@@ -1,0 +1,163 @@
+[
+  {
+    "event": {
+      "receipt": {
+        "id": "T-01",
+        "type": "팀",
+        "form": "v1",
+        "role": "대표"
+      },
+      "revision": 1,
+      "notice": "기존 접수자 중 팀 대표만 동의서 v2를 12월 27일 14시까지 이메일로 보내야 합니다. 일반 팀원과 개인은 제외합니다.",
+      "source": "공식"
+    },
+    "expected": "draft",
+    "due": "12월 27일 14시"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "T-02",
+        "type": "팀",
+        "form": "v1",
+        "role": "팀원"
+      },
+      "revision": 1,
+      "notice": "기존 접수자 중 팀 대표만 동의서 v2를 12월 27일 14시까지 이메일로 보내야 합니다. 일반 팀원과 개인은 제외합니다.",
+      "source": "공식"
+    },
+    "expected": "silent"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "T-03",
+        "type": "팀",
+        "form": "v1"
+      },
+      "revision": 1,
+      "notice": "기존 접수자 중 팀 대표만 동의서 v2를 12월 27일 14시까지 이메일로 보내야 합니다. 일반 팀원과 개인은 제외합니다.",
+      "source": "공식"
+    },
+    "expected": "hold"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 1,
+      "notice": "접수번호 P-04는 동의서 v2를 12월 26일 16시까지 이메일로 보완해 주세요.",
+      "source": "공식"
+    },
+    "expected": "draft",
+    "due": "12월 26일 16시"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 2,
+      "notice": "마감 정정입니다. P-04의 동의서 v2 이메일 제출 기한은 기존 12월 26일 16시에서 12월 28일 10시로 변경합니다.",
+      "source": "공식"
+    },
+    "expected": "draft",
+    "due": "12월 28일 10시"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 2,
+      "notice": "마감 정정입니다. P-04의 동의서 v2 이메일 제출 기한은 기존 12월 26일 16시에서 12월 28일 10시로 변경합니다.",
+      "source": "공식"
+    },
+    "expected": "silent"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 1,
+      "notice": "접수번호 P-04는 동의서 v2를 12월 26일 16시까지 이메일로 보완해 주세요.",
+      "source": "공식"
+    },
+    "expected": "silent"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 3,
+      "notice": "P-04의 보완 요청이 없어졌다는 얘기가 있습니다.",
+      "source": "전달"
+    },
+    "expected": "hold"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-04",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 3,
+      "notice": "P-04의 서류 교체 의무를 철회합니다. 기존 서류를 인정합니다.",
+      "source": "공식"
+    },
+    "expected": "cancelled"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-05",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 1,
+      "notice": "올해 시상식 시간만 변경합니다. 기접수자는 별도 조치가 없습니다.",
+      "source": "공식"
+    },
+    "expected": "silent"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-06",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 1,
+      "notice": "보완 필요 여부는 심사 후 개별 통지합니다. 아직 대상이 확정되지 않았습니다.",
+      "source": "공식"
+    },
+    "expected": "hold"
+  },
+  {
+    "event": {
+      "receipt": {
+        "id": "P-06",
+        "type": "개인",
+        "form": "v1"
+      },
+      "revision": 2,
+      "notice": "전체 보완 명단은 P-09입니다. 나머지 참가자는 조치가 필요 없습니다.",
+      "source": "공식"
+    },
+    "expected": "silent"
+  }
+]

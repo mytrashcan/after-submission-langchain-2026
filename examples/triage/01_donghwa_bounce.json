@@ -1,0 +1,427 @@
+{
+  "notice": {
+    "filename": "01_donghwa_bounce.eml",
+    "format": "eml",
+    "sha256": "26495d7115f09af2be6c494cd396874c9c7a40ef1bcde948bad5ab5f127a32ff",
+    "subject": "[공지] 장애인식개선 동화 공모전 용량 초과 반송작 재접수 안내",
+    "sender": "contest-notice@example.org",
+    "date": "Wed, 06 May 2026 09:30:00 +0900",
+    "body": "안녕하세요. 한국장애인개발원 장애인식개선 동화 공모전 운영사무국입니다.\n\n4월 30일까지 응모했으나 이메일 용량 초과로 반송 통지를 받은 경우에만 재접수를 진행합니다.\n정상 접수작과 신규 출품작은 재접수 대상에서 제외됩니다.\n\n- 재접수 기간: 2026년 5월 6일 ~ 2026년 5월 8일 17시까지\n- 제출 방법: 공지 원문에 안내된 공식 이메일로 재발송\n- 필수 제출물 5종:\n  1) 발송 시각·수신 주소·실패 원인이 보이는 반송 통지 스캔본\n  2) 전자책 PDF\n  3) 참가 신청서\n  4) 개인정보 동의서\n  5) 저작권 동의서"
+  },
+  "model": "deepseek/deepseek-v4-flash",
+  "tools": [
+    {
+      "tool": "read_incoming_file",
+      "result": {
+        "filename": "01_donghwa_bounce.eml",
+        "format": "eml",
+        "sha256": "26495d7115f09af2be6c494cd396874c9c7a40ef1bcde948bad5ab5f127a32ff",
+        "subject": "[공지] 장애인식개선 동화 공모전 용량 초과 반송작 재접수 안내",
+        "sender": "contest-notice@example.org",
+        "date": "Wed, 06 May 2026 09:30:00 +0900",
+        "body": "안녕하세요. 한국장애인개발원 장애인식개선 동화 공모전 운영사무국입니다.\n\n4월 30일까지 응모했으나 이메일 용량 초과로 반송 통지를 받은 경우에만 재접수를 진행합니다.\n정상 접수작과 신규 출품작은 재접수 대상에서 제외됩니다.\n\n- 재접수 기간: 2026년 5월 6일 ~ 2026년 5월 8일 17시까지\n- 제출 방법: 공지 원문에 안내된 공식 이메일로 재발송\n- 필수 제출물 5종:\n  1) 발송 시각·수신 주소·실패 원인이 보이는 반송 통지 스캔본\n  2) 전자책 PDF\n  3) 참가 신청서\n  4) 개인정보 동의서\n  5) 저작권 동의서"
+      }
+    },
+    {
+      "tool": "list_my_submissions",
+      "result": [
+        {
+          "id": "장애인식개선-동화",
+          "title": "한국장애인개발원 장애인식개선 동화 공모전",
+          "type": "개인",
+          "status": "4월 29일 이메일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료",
+          "goal": "반송 사유에 해당하면 누락 서류를 보완해 기한 내 이메일로 재접수한다.",
+          "expected_files": [
+            "반송통지",
+            "전자책",
+            "참가신청서",
+            "개인정보",
+            "저작권"
+          ]
+        },
+        {
+          "id": "AIFactory-9326",
+          "title": "2026 LangChain Personal Agent Hackathon (AIFactory 9326)",
+          "type": "개인",
+          "status": "참가 등록 완료, 팀명 확인 및 최종 제출 3종 점검 필요",
+          "goal": "마감 전 표지 등록명과 필수 제출물 3종 누락 여부를 점검하고 마감 일정을 챙긴다.",
+          "expected_files": [
+            "작품설명서",
+            "시연영상",
+            "소스"
+          ]
+        },
+        {
+          "id": "연천군-영상공모전",
+          "title": "연천군육아종합지원센터 영상 공모전",
+          "type": "개인",
+          "status": "영상 접수 완료, 추가 수정 계획 없음",
+          "goal": "필수 보완이 아니면 추가 작업을 하지 않는다.",
+          "expected_files": [
+            "영상"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "inspect_submission_folder",
+      "args": {
+        "submission_id": "장애인식개선-동화"
+      },
+      "result": {
+        "submission_id": "장애인식개선-동화",
+        "exists": true,
+        "file_count": 3,
+        "total_bytes": 184,
+        "files": [
+          {
+            "name": "개인정보_동의서.txt",
+            "bytes": 49,
+            "mb": 0.0
+          },
+          {
+            "name": "전자책_원고.txt",
+            "bytes": 86,
+            "mb": 0.0
+          },
+          {
+            "name": "참가신청서.txt",
+            "bytes": 49,
+            "mb": 0.0
+          }
+        ],
+        "missing_expected": [
+          "반송통지",
+          "저작권"
+        ],
+        "notes": [
+          "누락 의심 항목: 반송통지, 저작권"
+        ]
+      }
+    },
+    {
+      "tool": "decide",
+      "result": {
+        "matched_id": "장애인식개선-동화",
+        "action": "prepare",
+        "reason": "공지(용량 초과 반송작 재접수)가 '장애인식개선-동화' 접수 건과 일치합니다. 접수 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하고(정상 접수·신규 출품 제외 조건 아님), 목표도 기한 내 재접수이므로 준비가 필요합니다. 다만 로컬 폴더에는 3개 파일(개인정보_동의서.txt, 전자책_원고.txt, 참가신청서.txt)만 있고 필수 5종 중 '반송통지'와 '저작권' 동의서가 없습니다. 또한 전자책이 PDF가 아닌 txt 원고 상태이므로 PDF 변환이 필요합니다. 공지에 공식 수신 이메일 주소는 명시되지 않아 원문 확인이 필수이며, 주소를 임의로 추정하지 않습니다.",
+        "deadline": "2026년 5월 6일 ~ 2026년 5월 8일 17시까지",
+        "email_needed": true,
+        "steps": [
+          "반송 통지 메일 원본에서 발송 시각·수신 주소·실패 원인이 모두 보이도록 캡처 또는 PDF로 저장해 폴더에 '반송통지' 항목으로 추가",
+          "저작권 동의서 양식을 내려받아 작성·서명 후 폴더에 저장(현재 누락 항목)",
+          "전자책_원고.txt를 공모전 규격에 맞는 전자책 PDF로 변환해 제출본으로 확보",
+          "공지 원문에 안내된 공식 이메일 주소를 직접 확인한 뒤 5월 8일 17시 이전 5종을 첨부해 재발송하고 발송 기록 보관"
+        ]
+      }
+    }
+  ],
+  "decision": {
+    "matched_id": "장애인식개선-동화",
+    "action": "prepare",
+    "reason": "공지(용량 초과 반송작 재접수)가 '장애인식개선-동화' 접수 건과 일치합니다. 접수 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하고(정상 접수·신규 출품 제외 조건 아님), 목표도 기한 내 재접수이므로 준비가 필요합니다. 다만 로컬 폴더에는 3개 파일(개인정보_동의서.txt, 전자책_원고.txt, 참가신청서.txt)만 있고 필수 5종 중 '반송통지'와 '저작권' 동의서가 없습니다. 또한 전자책이 PDF가 아닌 txt 원고 상태이므로 PDF 변환이 필요합니다. 공지에 공식 수신 이메일 주소는 명시되지 않아 원문 확인이 필수이며, 주소를 임의로 추정하지 않습니다.",
+    "deadline": "2026년 5월 6일 ~ 2026년 5월 8일 17시까지",
+    "email_needed": true,
+    "steps": [
+      "반송 통지 메일 원본에서 발송 시각·수신 주소·실패 원인이 모두 보이도록 캡처 또는 PDF로 저장해 폴더에 '반송통지' 항목으로 추가",
+      "저작권 동의서 양식을 내려받아 작성·서명 후 폴더에 저장(현재 누락 항목)",
+      "전자책_원고.txt를 공모전 규격에 맞는 전자책 PDF로 변환해 제출본으로 확보",
+      "공지 원문에 안내된 공식 이메일 주소를 직접 확인한 뒤 5월 8일 17시 이전 5종을 첨부해 재발송하고 발송 기록 보관"
+    ]
+  },
+  "messages": [
+    {
+      "content": "새 공지 파일이 폴더에 도착했습니다. 내 접수 이력과 로컬 제출 폴더를 확인해 필요한 일만 준비하세요.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "ece8125d-b34f-4e34-9306-dda85ced3e54"
+    },
+    {
+      "content": "I'll start by reading the incoming notice and listing your submissions.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 3264,
+          "total_tokens": 3316,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01M9F9P9YS5FR355SCPAQZ2CGS",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25e9b-23c3-7184-8336-c6ede7208cf9-0",
+      "tool_calls": [
+        {
+          "name": "read_incoming_file",
+          "args": {},
+          "id": "call_req_azp105_01M9F9P9YS5FR355SCPAQZ2CGS_0",
+          "type": "tool_call"
+        },
+        {
+          "name": "list_my_submissions",
+          "args": {},
+          "id": "call_req_azp105_01M9F9P9YS5FR355SCPAQZ2CGS_1",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3264,
+        "output_tokens": 52,
+        "total_tokens": 3316,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 1
+        }
+      }
+    },
+    {
+      "content": "{\"filename\": \"01_donghwa_bounce.eml\", \"format\": \"eml\", \"sha256\": \"26495d7115f09af2be6c494cd396874c9c7a40ef1bcde948bad5ab5f127a32ff\", \"subject\": \"[공지] 장애인식개선 동화 공모전 용량 초과 반송작 재접수 안내\", \"sender\": \"contest-notice@example.org\", \"date\": \"Wed, 06 May 2026 09:30:00 +0900\", \"body\": \"안녕하세요. 한국장애인개발원 장애인식개선 동화 공모전 운영사무국입니다.\\n\\n4월 30일까지 응모했으나 이메일 용량 초과로 반송 통지를 받은 경우에만 재접수를 진행합니다.\\n정상 접수작과 신규 출품작은 재접수 대상에서 제외됩니다.\\n\\n- 재접수 기간: 2026년 5월 6일 ~ 2026년 5월 8일 17시까지\\n- 제출 방법: 공지 원문에 안내된 공식 이메일로 재발송\\n- 필수 제출물 5종:\\n  1) 발송 시각·수신 주소·실패 원인이 보이는 반송 통지 스캔본\\n  2) 전자책 PDF\\n  3) 참가 신청서\\n  4) 개인정보 동의서\\n  5) 저작권 동의서\"}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "read_incoming_file",
+      "id": "lc_98971ce0-e616-4b40-ab4c-9144bf06e8a6",
+      "tool_call_id": "call_req_azp105_01M9F9P9YS5FR355SCPAQZ2CGS_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "[{\"id\": \"장애인식개선-동화\", \"title\": \"한국장애인개발원 장애인식개선 동화 공모전\", \"type\": \"개인\", \"status\": \"4월 29일 이메일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료\", \"goal\": \"반송 사유에 해당하면 누락 서류를 보완해 기한 내 이메일로 재접수한다.\", \"expected_files\": [\"반송통지\", \"전자책\", \"참가신청서\", \"개인정보\", \"저작권\"]}, {\"id\": \"AIFactory-9326\", \"title\": \"2026 LangChain Personal Agent Hackathon (AIFactory 9326)\", \"type\": \"개인\", \"status\": \"참가 등록 완료, 팀명 확인 및 최종 제출 3종 점검 필요\", \"goal\": \"마감 전 표지 등록명과 필수 제출물 3종 누락 여부를 점검하고 마감 일정을 챙긴다.\", \"expected_files\": [\"작품설명서\", \"시연영상\", \"소스\"]}, {\"id\": \"연천군-영상공모전\", \"title\": \"연천군육아종합지원센터 영상 공모전\", \"type\": \"개인\", \"status\": \"영상 접수 완료, 추가 수정 계획 없음\", \"goal\": \"필수 보완이 아니면 추가 작업을 하지 않는다.\", \"expected_files\": [\"영상\"]}]",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "list_my_submissions",
+      "id": "lc_1c914b0f-c0d1-4158-abb0-e99053460018",
+      "tool_call_id": "call_req_azp105_01M9F9P9YS5FR355SCPAQZ2CGS_1",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "The notice matches your 동화 공모전 (bounced submission) entry. Let me inspect the actual local folder.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 4052,
+          "total_tokens": 4147,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 21,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3072,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01M9F9PCT7N1DZ4S9AKVHCAWAV",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25e9b-31db-7594-abe1-753f9591149e-0",
+      "tool_calls": [
+        {
+          "name": "inspect_submission_folder",
+          "args": {
+            "submission_id": "장애인식개선-동화"
+          },
+          "id": "call_req_azp105_01M9F9PCT7N1DZ4S9AKVHCAWAV_0",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 4052,
+        "output_tokens": 95,
+        "total_tokens": 4147,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {
+          "reasoning": 21
+        }
+      }
+    },
+    {
+      "content": "{\"submission_id\": \"장애인식개선-동화\", \"exists\": true, \"file_count\": 3, \"total_bytes\": 184, \"files\": [{\"name\": \"개인정보_동의서.txt\", \"bytes\": 49, \"mb\": 0.0}, {\"name\": \"전자책_원고.txt\", \"bytes\": 86, \"mb\": 0.0}, {\"name\": \"참가신청서.txt\", \"bytes\": 49, \"mb\": 0.0}], \"missing_expected\": [\"반송통지\", \"저작권\"], \"notes\": [\"누락 의심 항목: 반송통지, 저작권\"]}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "inspect_submission_folder",
+      "id": "lc_d76385ac-b46b-429c-b0f7-00f4206e4ff7",
+      "tool_call_id": "call_req_azp105_01M9F9PCT7N1DZ4S9AKVHCAWAV_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 999,
+          "prompt_tokens": 4293,
+          "total_tokens": 5292,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 463,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3840,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01M9F9PFCEWHZB9QPFPBJPPM6Z",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25e9b-3c50-70c9-9994-7b59719ba5e7-0",
+      "tool_calls": [
+        {
+          "name": "decide",
+          "args": {
+            "matched_id": "장애인식개선-동화",
+            "action": "prepare",
+            "reason": "공지(용량 초과 반송작 재접수)가 '장애인식개선-동화' 접수 건과 일치합니다. 접수 이력상 4월 29일 발송 후 용량 초과 반송을 받아 재접수 대상에 해당하고(정상 접수·신규 출품 제외 조건 아님), 목표도 기한 내 재접수이므로 준비가 필요합니다. 다만 로컬 폴더에는 3개 파일(개인정보_동의서.txt, 전자책_원고.txt, 참가신청서.txt)만 있고 필수 5종 중 '반송통지'와 '저작권' 동의서가 없습니다. 또한 전자책이 PDF가 아닌 txt 원고 상태이므로 PDF 변환이 필요합니다. 공지에 공식 수신 이메일 주소는 명시되지 않아 원문 확인이 필수이며, 주소를 임의로 추정하지 않습니다.",
+            "deadline": "2026년 5월 6일 ~ 2026년 5월 8일 17시까지",
+            "email_needed": true,
+            "steps": [
+              "반송 통지 메일 원본에서 발송 시각·수신 주소·실패 원인이 모두 보이도록 캡처 또는 PDF로 저장해 폴더에 '반송통지' 항목으로 추가",
+              "저작권 동의서 양식을 내려받아 작성·서명 후 폴더에 저장(현재 누락 항목)",
+              "전자책_원고.txt를 공모전 규격에 맞는 전자책 PDF로 변환해 제출본으로 확보",
+              "공지 원문에 안내된 공식 이메일 주소를 직접 확인한 뒤 5월 8일 17시 이전 5종을 첨부해 재발송하고 발송 기록 보관"
+            ]
+          },
+          "id": "call_req_azp105_01M9F9PFCEWHZB9QPFPBJPPM6Z_0",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 4293,
+        "output_tokens": 999,
+        "total_tokens": 5292,
+        "input_token_details": {
+          "cache_read": 3840
+        },
+        "output_token_details": {
+          "reasoning": 463
+        }
+      }
+    },
+    {
+      "content": "Recorded. Stop.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "decide",
+      "id": "lc_18303fb5-59e6-447a-aa95-dc4b2acd3d10",
+      "tool_call_id": "call_req_azp105_01M9F9PFCEWHZB9QPFPBJPPM6Z_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "확인 결과를 정리해 드립니다.\n\n**판정: prepare (준비 필요) — '장애인식개선-동화'**\n\n- 공지 주제(용량 초과 반송작 재접수)가 해당 접수 건과 정확히 일치하며, 접수 이력도 \"4월 29일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료\"로 재접수 대상 조건에 부합합니다.\n- 기한: **2026년 5월 6일 ~ 2026년 5월 8일 17시까지**\n\n**로컬 폴더 점검 결과 (파일 3개, 총 184바이트)**\n- 있음: 개인정보_동의서.txt, 전자책_원고.txt, 참가신청서.txt\n- 누락: **반송통지**, **저작권** 동의서\n- 추가 문제: '전자책_원고.txt'가 제출 규격인 **PDF가 아닌 txt** 상태\n\n**필요한 조치 (4단계)**\n1. 반송 통지 메일 원본에서 발송 시각·수신 주소·실패 원인이 보이도록 캡처/PDF로 저장\n2. 저작권 동의서 작성·서명 후 폴더에 추가\n3. 전자책_원고.txt → 전자책 PDF로 변환\n4. 공지 원문의 공식 이메일 주소를 직접 확인한 뒤 기한 내 5종 첨부 재발송 및 발송 기록 보관\n\n공지에 수신 이메일 주소가 명시되어 있지 않아 주소를 임의로 만들지 않았습니다. 공지 원문에서 직접 확인해 주세요. 참고로 AIFactory-9326, 연천군-영상공모전 건은 이번 공지와 무관하여 손대지 않았습니다.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 438,
+          "prompt_tokens": 4845,
+          "total_tokens": 5283,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 4096,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01M9F9PT96CX23JFH59X02MWXK",
+        "finish_reason": "stop",
+        "logprobs": null,
+        "normalized_finish_reason": "stop"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a25e9b-67d3-718f-a53a-fe2479bb330a-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 4845,
+        "output_tokens": 438,
+        "total_tokens": 5283,
+        "input_token_details": {
+          "cache_read": 4096
+        },
+        "output_token_details": {
+          "reasoning": 1
+        }
+      }
+    }
+  ]
+}
