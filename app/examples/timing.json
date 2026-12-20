@@ -1,0 +1,102 @@
+[
+  [
+    {
+      "case": 1,
+      "assisted": true,
+      "seconds": 8.368600000000558,
+      "choice": "draft"
+    },
+    {
+      "case": 2,
+      "assisted": false,
+      "seconds": 7.628900000000373,
+      "choice": "silent"
+    },
+    {
+      "case": 3,
+      "assisted": true,
+      "seconds": 8.968200000000186,
+      "choice": "hold"
+    },
+    {
+      "case": 4,
+      "assisted": false,
+      "seconds": 8.524,
+      "choice": "hold"
+    },
+    {
+      "case": 5,
+      "assisted": true,
+      "seconds": 11.280199999999255,
+      "choice": "silent"
+    },
+    {
+      "case": 6,
+      "assisted": false,
+      "seconds": 5.707599999999627,
+      "choice": "silent"
+    },
+    {
+      "case": 7,
+      "assisted": true,
+      "seconds": 10.717900000000373,
+      "choice": "cancel"
+    },
+    {
+      "case": 8,
+      "assisted": false,
+      "seconds": 6.504100000000559,
+      "choice": "draft"
+    }
+  ],
+  [
+    {
+      "case": 1,
+      "assisted": true,
+      "seconds": 6.016600000000559,
+      "choice": "draft"
+    },
+    {
+      "case": 2,
+      "assisted": false,
+      "seconds": 4.1731000000005585,
+      "choice": "silent"
+    },
+    {
+      "case": 3,
+      "assisted": true,
+      "seconds": 3.018800000000745,
+      "choice": "hold"
+    },
+    {
+      "case": 4,
+      "assisted": false,
+      "seconds": 3.9079000000003727,
+      "choice": "cancel"
+    },
+    {
+      "case": 5,
+      "assisted": true,
+      "seconds": 3.778799999999814,
+      "choice": "silent"
+    },
+    {
+      "case": 6,
+      "assisted": false,
+      "seconds": 6.3348999999994415,
+      "choice": "draft"
+    },
+    {
+      "case": 7,
+      "assisted": true,
+      "seconds": 3.487799999999814,
+      "choice": "cancel"
+    },
+    {
+      "case": 8,
+      "assisted": false,
+      "seconds": 2.439799999999814,
+      "choice": "draft"
+    }
+  ]
+]

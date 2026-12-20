@@ -1,0 +1,230 @@
+{
+  "action": "hold",
+  "reason": "공지 원문은 \"일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.\"로, 대상 여부가 아직 확정되지 않았습니다. 제 접수본은 id H11, 유형 \"개인\", 양식 \"v1\"이며, 공지에는 유형·버전 기준이나 명단이 제시되지 않아 제 접수건이 보완 대상인지 대조할 수 없습니다. 또한 대기 중인 초안(pending)은 없으므로 취소할 선행 작업도 없습니다. 대상 명단이 나올 때까지 보류합니다.",
+  "due": "",
+  "tools": [
+    {
+      "tool": "read_evidence",
+      "result": {
+        "notice": "일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.",
+        "receipt": {
+          "id": "H11",
+          "type": "개인",
+          "form": "v1"
+        },
+        "pending": null,
+        "source": "공식"
+      }
+    },
+    {
+      "tool": "decide",
+      "args": [
+        "hold",
+        "공지 원문은 \"일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.\"로, 대상 여부가 아직 확정되지 않았습니다. 제 접수본은 id H11, 유형 \"개인\", 양식 \"v1\"이며, 공지에는 유형·버전 기준이나 명단이 제시되지 않아 제 접수건이 보완 대상인지 대조할 수 없습니다. 또한 대기 중인 초안(pending)은 없으므로 취소할 선행 작업도 없습니다. 대상 명단이 나올 때까지 보류합니다.",
+        ""
+      ]
+    },
+    {
+      "messages": [
+        {
+          "content": "새 공지 도착. 내 접수본과 대조해 처리하세요.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "e6bc0eae-f9f7-4449-a48d-c8a1b8fd2f11"
+        },
+        {
+          "content": "I'll read the evidence first.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 30,
+              "prompt_tokens": 2994,
+              "total_tokens": 3024,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2816,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6GN177WFVTP739A86SKGB",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25868-47cc-73d8-980c-c1f277013db8-0",
+          "tool_calls": [
+            {
+              "name": "read_evidence",
+              "args": {},
+              "id": "call_req_azp102_01M9C6GN177WFVTP739A86SKGB_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2994,
+            "output_tokens": 30,
+            "total_tokens": 3024,
+            "input_token_details": {
+              "cache_read": 2816
+            },
+            "output_token_details": {
+              "reasoning": 1
+            }
+          }
+        },
+        {
+          "content": "{\"notice\": \"일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.\", \"receipt\": {\"id\": \"H11\", \"type\": \"개인\", \"form\": \"v1\"}, \"pending\": null, \"source\": \"공식\"}",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "read_evidence",
+          "id": "lc_2296bf8c-3b63-46bf-9d2a-7a962ec0b40c",
+          "tool_call_id": "call_req_azp102_01M9C6GN177WFVTP739A86SKGB_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 342,
+              "prompt_tokens": 3097,
+              "total_tokens": 3439,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 138,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2816,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6GNW9EADTTTFFDJN0CAXR",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25868-4b23-75d8-9d56-2f7ddc64d9b9-0",
+          "tool_calls": [
+            {
+              "name": "decide",
+              "args": {
+                "action": "hold",
+                "reason": "공지 원문은 \"일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.\"로, 대상 여부가 아직 확정되지 않았습니다. 제 접수본은 id H11, 유형 \"개인\", 양식 \"v1\"이며, 공지에는 유형·버전 기준이나 명단이 제시되지 않아 제 접수건이 보완 대상인지 대조할 수 없습니다. 또한 대기 중인 초안(pending)은 없으므로 취소할 선행 작업도 없습니다. 대상 명단이 나올 때까지 보류합니다.",
+                "deadline": ""
+              },
+              "id": "call_req_azp102_01M9C6GNW9EADTTTFFDJN0CAXR_0",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3097,
+            "output_tokens": 342,
+            "total_tokens": 3439,
+            "input_token_details": {
+              "cache_read": 2816
+            },
+            "output_token_details": {
+              "reasoning": 138
+            }
+          }
+        },
+        {
+          "content": "Recorded. Stop.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "decide",
+          "id": "lc_ae07ab0d-8f25-46cd-ba4e-f96ec894049f",
+          "tool_call_id": "call_req_azp102_01M9C6GNW9EADTTTFFDJN0CAXR_0",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "**처리 결과: 보류(hold)**\n\n- **공지**: \"일부 접수자는 보완 대상입니다. 대상 명단은 추후 안내합니다.\"\n- **내 접수본**: id H11 / 유형 \"개인\" / 양식 \"v1\"\n- **판단 근거**: 공지가 대상을 특정하지 않고(\"대상 명단은 추후 안내\") 유형·버전 기준도 제시하지 않아, 제 접수건이 보완 대상인지 대조가 불가능합니다. 대기 중인 초안(pending)도 없어 취소할 작업이 없습니다.\n- **기한**: 없음(공지에 미기재)\n\n명단이 안내되면 다시 대조해 처리하겠습니다. 발송은 하지 않았습니다.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 182,
+              "prompt_tokens": 3317,
+              "total_tokens": 3499,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "deepseek/deepseek-v4-flash",
+            "system_fingerprint": null,
+            "id": "chatcmpl-req_azp102_01M9C6GVKCN2V4JJZ44WQDSQC7",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25868-6208-7634-a2e6-037bcc0cfc83-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3317,
+            "output_tokens": 182,
+            "total_tokens": 3499,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

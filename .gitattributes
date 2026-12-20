@@ -1,0 +1,8 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Preserve byte-level evidence, including frozen source snapshots.
+app/examples/** -text
+app/runs/** -text
+app/*.json -text
+*.db binary

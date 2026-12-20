@@ -1,0 +1,425 @@
+{
+  "notice": {
+    "filename": "notice272.txt",
+    "format": "txt",
+    "sha256": "c6c980adfa5bf766894de5483b5e98d459ffc9ce73c7303bc5a0db76d2b23555",
+    "subject": "",
+    "sender": "",
+    "date": "",
+    "body": "2026 LangChain Personal Agent Hackathon (AIFactory 9326)\r\n운영팀 공지 272 · 2026.12.20 · 제출 마감 변경표 발췌\r\nhttps://aifactory.space/ko/competitions/9326/posts/notice/272\r\n구분  제출 마감 시각 (한국시간)\r\n기존  12월 21일(월) 오후 8시\r\n변경  12월 22일(화) 오후 8시",
+    "truncated": false,
+    "content_sha256": "e09687b4bf73327945106d8eb8d34c4b56f5cf0c3d49b5c7c327959012672487"
+  },
+  "model": "deepseek/deepseek-v4-flash",
+  "tools": [
+    {
+      "tool": "read_incoming_file",
+      "result": {
+        "filename": "notice272.txt",
+        "format": "txt",
+        "sha256": "c6c980adfa5bf766894de5483b5e98d459ffc9ce73c7303bc5a0db76d2b23555",
+        "subject": "",
+        "sender": "",
+        "date": "",
+        "body": "2026 LangChain Personal Agent Hackathon (AIFactory 9326)\r\n운영팀 공지 272 · 2026.12.20 · 제출 마감 변경표 발췌\r\nhttps://aifactory.space/ko/competitions/9326/posts/notice/272\r\n구분  제출 마감 시각 (한국시간)\r\n기존  12월 21일(월) 오후 8시\r\n변경  12월 22일(화) 오후 8시",
+        "truncated": false,
+        "content_sha256": "e09687b4bf73327945106d8eb8d34c4b56f5cf0c3d49b5c7c327959012672487"
+      }
+    },
+    {
+      "tool": "list_my_submissions",
+      "result": [
+        {
+          "id": "장애인식개선-동화",
+          "title": "한국장애인개발원 장애인식개선 동화 공모전",
+          "type": "개인",
+          "status": "4월 29일 이메일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료",
+          "goal": "반송 사유에 해당하면 누락 서류를 보완해 기한 내 이메일로 재접수한다.",
+          "expected_files": [
+            "반송통지",
+            "전자책",
+            "참가신청서",
+            "개인정보",
+            "저작권"
+          ]
+        },
+        {
+          "id": "AIFactory-9326",
+          "title": "2026 LangChain Personal Agent Hackathon (AIFactory 9326)",
+          "type": "개인",
+          "status": "참가 등록 완료, 팀명 확인 및 최종 제출 3종 점검 필요",
+          "goal": "마감 전 표지 등록명과 필수 제출물 3종 누락 여부를 점검하고 마감 일정을 챙긴다.",
+          "expected_files": [
+            "작품설명서",
+            "시연영상",
+            "소스"
+          ]
+        },
+        {
+          "id": "연천군-영상공모전",
+          "title": "연천군육아종합지원센터 영상 공모전",
+          "type": "개인",
+          "status": "영상 접수 완료, 추가 수정 계획 없음",
+          "goal": "필수 보완이 아니면 추가 작업을 하지 않는다.",
+          "expected_files": [
+            "영상"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "inspect_submission_folder",
+      "args": {
+        "submission_id": "AIFactory-9326"
+      },
+      "result": {
+        "submission_id": "AIFactory-9326",
+        "exists": true,
+        "file_count": 2,
+        "total_bytes": 95,
+        "files": [
+          {
+            "name": "01_작품설명서_초안.txt",
+            "bytes": 49,
+            "mb": 0.0
+          },
+          {
+            "name": "02_시연영상_초안.txt",
+            "bytes": 46,
+            "mb": 0.0
+          }
+        ],
+        "missing_expected": [
+          "소스"
+        ],
+        "notes": [
+          "누락 의심 항목: 소스"
+        ]
+      }
+    },
+    {
+      "tool": "decide",
+      "result": {
+        "matched_id": "AIFactory-9326",
+        "action": "prepare",
+        "reason": "공지 272번은 2026 LangChain Personal Agent Hackathon(AIFactory 9326) 제출 마감 시각 변경 안내로, 내 접수 이력의 AIFactory-9326 건과 일치합니다. 마감이 하루 늘어난 만큼 일정 갱신이 필요하고, 로컬 폴더 점검 결과 필수 제출물 3종 중 '소스'가 누락되었으며 남은 두 파일도 초안(수십 바이트 텍스트) 상태여서 실제 산출물로 교체·보완이 필요합니다. 표지 등록명(팀명) 확인도 함께 처리해야 합니다.",
+        "deadline": "기존 12월 21일(월) 오후 8시 → 변경 12월 22일(화) 오후 8시",
+        "email_needed": false,
+        "steps": [
+          "마감 일정을 변경된 12월 22일(화) 오후 8시(한국시간)로 캘린더·체크리스트에 갱신하고, 내부 준비 기한을 하루 앞당겨 설정",
+          "필수 제출물 '소스' 폴더/압축본을 새로 준비해 AIFactory-9326 폴더에 추가",
+          "'01_작품설명서_초안.txt', '02_시연영상_초안.txt'를 실제 제출 가능한 작품설명서와 시연영상(파일 형식·용량·링크 포함)으로 교체",
+          "제출 표지의 등록명(팀명)이 실제 참가 정보와 일치하는지 확인한 뒤 마감 전 최종 제출 3종 재점검"
+        ]
+      }
+    }
+  ],
+  "decision": {
+    "matched_id": "AIFactory-9326",
+    "action": "prepare",
+    "reason": "공지 272번은 2026 LangChain Personal Agent Hackathon(AIFactory 9326) 제출 마감 시각 변경 안내로, 내 접수 이력의 AIFactory-9326 건과 일치합니다. 마감이 하루 늘어난 만큼 일정 갱신이 필요하고, 로컬 폴더 점검 결과 필수 제출물 3종 중 '소스'가 누락되었으며 남은 두 파일도 초안(수십 바이트 텍스트) 상태여서 실제 산출물로 교체·보완이 필요합니다. 표지 등록명(팀명) 확인도 함께 처리해야 합니다.",
+    "deadline": "기존 12월 21일(월) 오후 8시 → 변경 12월 22일(화) 오후 8시",
+    "email_needed": false,
+    "steps": [
+      "마감 일정을 변경된 12월 22일(화) 오후 8시(한국시간)로 캘린더·체크리스트에 갱신하고, 내부 준비 기한을 하루 앞당겨 설정",
+      "필수 제출물 '소스' 폴더/압축본을 새로 준비해 AIFactory-9326 폴더에 추가",
+      "'01_작품설명서_초안.txt', '02_시연영상_초안.txt'를 실제 제출 가능한 작품설명서와 시연영상(파일 형식·용량·링크 포함)으로 교체",
+      "제출 표지의 등록명(팀명)이 실제 참가 정보와 일치하는지 확인한 뒤 마감 전 최종 제출 3종 재점검"
+    ]
+  },
+  "messages": [
+    {
+      "content": "새 공지 파일이 폴더에 도착했습니다. 내 접수 이력과 로컬 제출 폴더를 확인해 필요한 일만 준비하세요.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "3c1cef0a-5932-488c-8340-04e85569ecc9"
+    },
+    {
+      "content": "I'll start by reading the incoming notice and checking my submission history.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 3264,
+          "total_tokens": 3317,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01MA8H6G5BCB1VSCCQC2K7N80T",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a29113-3058-7378-bc9a-1f40f4d4b10d-0",
+      "tool_calls": [
+        {
+          "name": "read_incoming_file",
+          "args": {},
+          "id": "call_req_azp105_01MA8H6G5BCB1VSCCQC2K7N80T_0",
+          "type": "tool_call"
+        },
+        {
+          "name": "list_my_submissions",
+          "args": {},
+          "id": "call_req_azp105_01MA8H6G5BCB1VSCCQC2K7N80T_1",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3264,
+        "output_tokens": 53,
+        "total_tokens": 3317,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 1
+        }
+      }
+    },
+    {
+      "content": "{\"filename\": \"notice272.txt\", \"format\": \"txt\", \"sha256\": \"c6c980adfa5bf766894de5483b5e98d459ffc9ce73c7303bc5a0db76d2b23555\", \"subject\": \"\", \"sender\": \"\", \"date\": \"\", \"body\": \"2026 LangChain Personal Agent Hackathon (AIFactory 9326)\\r\\n운영팀 공지 272 · 2026.12.20 · 제출 마감 변경표 발췌\\r\\nhttps://aifactory.space/ko/competitions/9326/posts/notice/272\\r\\n구분  제출 마감 시각 (한국시간)\\r\\n기존  12월 21일(월) 오후 8시\\r\\n변경  12월 22일(화) 오후 8시\", \"truncated\": false, \"content_sha256\": \"e09687b4bf73327945106d8eb8d34c4b56f5cf0c3d49b5c7c327959012672487\"}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "read_incoming_file",
+      "id": "lc_f095ed8e-8ce0-49f8-8ce7-3d2e1e4c1127",
+      "tool_call_id": "call_req_azp105_01MA8H6G5BCB1VSCCQC2K7N80T_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "[{\"id\": \"장애인식개선-동화\", \"title\": \"한국장애인개발원 장애인식개선 동화 공모전\", \"type\": \"개인\", \"status\": \"4월 29일 이메일 발송 후 용량 초과 반송 통지 수신, 재접수 미완료\", \"goal\": \"반송 사유에 해당하면 누락 서류를 보완해 기한 내 이메일로 재접수한다.\", \"expected_files\": [\"반송통지\", \"전자책\", \"참가신청서\", \"개인정보\", \"저작권\"]}, {\"id\": \"AIFactory-9326\", \"title\": \"2026 LangChain Personal Agent Hackathon (AIFactory 9326)\", \"type\": \"개인\", \"status\": \"참가 등록 완료, 팀명 확인 및 최종 제출 3종 점검 필요\", \"goal\": \"마감 전 표지 등록명과 필수 제출물 3종 누락 여부를 점검하고 마감 일정을 챙긴다.\", \"expected_files\": [\"작품설명서\", \"시연영상\", \"소스\"]}, {\"id\": \"연천군-영상공모전\", \"title\": \"연천군육아종합지원센터 영상 공모전\", \"type\": \"개인\", \"status\": \"영상 접수 완료, 추가 수정 계획 없음\", \"goal\": \"필수 보완이 아니면 추가 작업을 하지 않는다.\", \"expected_files\": [\"영상\"]}]",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "list_my_submissions",
+      "id": "lc_be55358c-4864-4e1f-b3da-bb4e1536fc05",
+      "tool_call_id": "call_req_azp105_01MA8H6G5BCB1VSCCQC2K7N80T_1",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "The notice matches my AIFactory-9326 submission (deadline change). Let me inspect the actual local folder.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 87,
+          "prompt_tokens": 3948,
+          "total_tokens": 4035,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 17,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3072,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01MA8H6HSMRZ7R5XWHZKNMGN4K",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a29113-38f6-730d-8d06-02110c3e1dec-0",
+      "tool_calls": [
+        {
+          "name": "inspect_submission_folder",
+          "args": {
+            "submission_id": "AIFactory-9326"
+          },
+          "id": "call_req_azp105_01MA8H6HSMRZ7R5XWHZKNMGN4K_0",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 3948,
+        "output_tokens": 87,
+        "total_tokens": 4035,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {
+          "reasoning": 17
+        }
+      }
+    },
+    {
+      "content": "{\"submission_id\": \"AIFactory-9326\", \"exists\": true, \"file_count\": 2, \"total_bytes\": 95, \"files\": [{\"name\": \"01_작품설명서_초안.txt\", \"bytes\": 49, \"mb\": 0.0}, {\"name\": \"02_시연영상_초안.txt\", \"bytes\": 46, \"mb\": 0.0}], \"missing_expected\": [\"소스\"], \"notes\": [\"누락 의심 항목: 소스\"]}",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "inspect_submission_folder",
+      "id": "lc_3319c7d4-0236-4ce5-997b-4e4383c6fda0",
+      "tool_call_id": "call_req_azp105_01MA8H6HSMRZ7R5XWHZKNMGN4K_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 705,
+          "prompt_tokens": 4149,
+          "total_tokens": 4854,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 210,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 3840,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01MA8H6KX6KHNBDG54M52ZEG56",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "normalized_finish_reason": "tool_call"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a29113-40d6-747c-88ce-84ac6f606a96-0",
+      "tool_calls": [
+        {
+          "name": "decide",
+          "args": {
+            "action": "prepare",
+            "deadline": "기존 12월 21일(월) 오후 8시 → 변경 12월 22일(화) 오후 8시",
+            "email_needed": false,
+            "matched_id": "AIFactory-9326",
+            "reason": "공지 272번은 2026 LangChain Personal Agent Hackathon(AIFactory 9326) 제출 마감 시각 변경 안내로, 내 접수 이력의 AIFactory-9326 건과 일치합니다. 마감이 하루 늘어난 만큼 일정 갱신이 필요하고, 로컬 폴더 점검 결과 필수 제출물 3종 중 '소스'가 누락되었으며 남은 두 파일도 초안(수십 바이트 텍스트) 상태여서 실제 산출물로 교체·보완이 필요합니다. 표지 등록명(팀명) 확인도 함께 처리해야 합니다.",
+            "steps": [
+              "마감 일정을 변경된 12월 22일(화) 오후 8시(한국시간)로 캘린더·체크리스트에 갱신하고, 내부 준비 기한을 하루 앞당겨 설정",
+              "필수 제출물 '소스' 폴더/압축본을 새로 준비해 AIFactory-9326 폴더에 추가",
+              "'01_작품설명서_초안.txt', '02_시연영상_초안.txt'를 실제 제출 가능한 작품설명서와 시연영상(파일 형식·용량·링크 포함)으로 교체",
+              "제출 표지의 등록명(팀명)이 실제 참가 정보와 일치하는지 확인한 뒤 마감 전 최종 제출 3종 재점검"
+            ]
+          },
+          "id": "call_req_azp105_01MA8H6KX6KHNBDG54M52ZEG56_0",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 4149,
+        "output_tokens": 705,
+        "total_tokens": 4854,
+        "input_token_details": {
+          "cache_read": 3840
+        },
+        "output_token_details": {
+          "reasoning": 210
+        }
+      }
+    },
+    {
+      "content": "Recorded. Stop.",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "decide",
+      "id": "lc_0251beb5-f4f5-4614-8222-4dbc834a1b6a",
+      "tool_call_id": "call_req_azp105_01MA8H6KX6KHNBDG54M52ZEG56_0",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "확인 결과를 정리했습니다.\n\n**공지 매칭**: notice272는 「2026 LangChain Personal Agent Hackathon (AIFactory 9326)」 제출 마감 변경표 발췌 → 내 접수 이력의 `AIFactory-9326` 건과 일치 (다른 두 건: 장애인식개선 동화는 이메일 반송 재접수 건, 연천군 영상은 접수 완료·수정 없음으로 무관).\n\n**마감 변경 (원문 그대로)**: 기존 12월 21일(월) 오후 8시 → 변경 12월 22일(화) 오후 8시 (한국시간)\n\n**로컬 폴더 점검 결과** (`AIFactory-9326`, 파일 2개 / 총 95바이트)\n- `01_작품설명서_초안.txt` (49B)\n- `02_시연영상_초안.txt` (46B)\n- **누락: `소스`**\n\n→ 필수 제출물 3종 중 소스가 없고, 있는 두 파일도 이름 그대로 \"초안\"인 수십 바이트 텍스트라 실제 제출물이 아닙니다. 마감이 하루 늘었으니 그 시간을 보완에 쓰는 것이 맞습니다.\n\n**결정: prepare (준비)**\n\n1. 마감 일정을 변경된 12월 22일(화) 오후 8시(한국시간)로 갱신하고, 내부 준비 기한을 하루 앞당겨 설정\n2. 필수 제출물 '소스'를 새로 준비해 해당 폴더에 추가\n3. 두 초안 파일을 실제 제출 가능한 작품설명서·시연영상으로 교체 (형식·용량·링크 확인)\n4. 제출 표지의 등록명(팀명)이 실제 참가 정보와 일치하는지 확인 후 최종 제출 3종 재점검\n\n메일 발송은 필요 없습니다(공지는 안내성, 접수는 이미 등록 완료 상태).",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 482,
+          "prompt_tokens": 4660,
+          "total_tokens": 5142,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 4096,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "deepseek/deepseek-v4-flash",
+        "system_fingerprint": null,
+        "id": "chatcmpl-req_azp105_01MA8H6V2308BX5CHKJYWC1M3M",
+        "finish_reason": "stop",
+        "logprobs": null,
+        "normalized_finish_reason": "stop"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a29113-5e00-71a7-bb63-81b2615c8434-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 4660,
+        "output_tokens": 482,
+        "total_tokens": 5142,
+        "input_token_details": {
+          "cache_read": 4096
+        },
+        "output_token_details": {
+          "reasoning": 1
+        }
+      }
+    }
+  ]
+}

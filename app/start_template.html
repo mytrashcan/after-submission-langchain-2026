@@ -1,0 +1,63 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>접수 이후 · 실행 기록 둘러보기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF9F6;color:#141413;font:16.5px/1.65 'Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:1120px;margin:auto;padding:28px 24px}header{background:#111214;color:#F5F4F0;padding:30px 36px;border-radius:16px;border:1px solid #292A2E}header small{color:#F28B66;font-family:Consolas,'Noto Sans KR',monospace;letter-spacing:0.05em}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-0.04em;color:#FFFFFF}h2{font-size:24px;line-height:1.38;letter-spacing:-0.025em;color:#141413}h3{font-size:16.5px;margin-top:20px;color:#141413}small{color:#78716C}section,nav{background:#FFFFFF;border:1px solid #E4E1D8;padding:24px;border-radius:14px}nav{padding:16px}div.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;margin:20px 0}button,a{font:inherit;color:#C84B24}a{text-decoration-thickness:1px;text-underline-offset:3px}button{background:#FFFFFF;color:#292524;text-align:left;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:9px;display:block;width:100%}button:hover{background:#FAF9F6;border-color:#E4E1D8}button[aria-current=true],button.next{color:#FFFFFF;background:#141413;font-weight:700}button.next{background:#C84B24;width:auto;margin-top:20px;padding:10px 20px}button.next:hover{background:#A83D1C}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #C84B24;outline-offset:2px}article,pre{background:#FAF9F6;border:1px solid #E4E1D8;padding:16px;border-radius:10px}pre{font:14px/1.65 Consolas,'Noto Sans KR',monospace;white-space:pre-wrap;overflow-wrap:anywhere}article p:last-child{margin-bottom:0}.decision{border-left:4px solid #166534;padding:10px 16px;margin:18px 0;background:#F0FDF4;border-radius:0 10px 10px 0}.decision b{color:#166534}.warn{border-color:#C84B24;background:#FFF7F4}.warn b{color:#C84B24}summary{cursor:pointer;font-weight:700;color:#C84B24}details{margin:14px 0}nav small{display:block;margin:12px 12px 6px;font-weight:700;color:#78716C;font-size:12.5px;text-transform:uppercase;letter-spacing:0.04em}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.facts b{background:#F4F2EC;color:#141413;border:1px solid #E4E1D8;padding:3px 11px;border-radius:99px;font-size:13.5px}footer{margin:18px 0;font-size:14.5px;color:#57534E}.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}.steps h3{margin-top:0}code{font-family:Consolas,monospace;font-size:.9em;background:#F4F2EC;padding:1px 5px;border-radius:4px} @media(max-width:750px){main{padding:12px}header,section{padding:19px}div.layout,.steps{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr;padding:9px}nav small{grid-column:1/-1}button{font-size:15px;padding:8px}h2{font-size:21px}}
+</style><main><header><small>2026 LANGCHAIN PERSONAL AGENT HACKATHON　 /　 실행 기록</small><h1>접수 이후</h1>내 접수번호는 A-17입니다. 정정 공지가 여섯 번 들어오는 동안, 언제 메일이 필요할까요?</header>
+<section style="margin:18px 0;padding:16px 22px;border-left:4px solid #bd4820;background:#fff3e9">
+<strong>실제 공지 272 · 이 대회의 제출 마감이 하루 늘었습니다</strong><br>
+12월 21일 → <b>12월 22일(화) 20시 KST</b> · 두 날짜가 함께 있어 자동 일정 저장은 보류했습니다.<br>
+<a href="#detail" id="extension">변경 전후와 준비표 보기</a>　<a href="https://aifactory.space/ko/competitions/9326/posts/notice/272">운영진 원문</a></section><p><a href="return_mail.html">실제 재접수 공지 체험 · 반송 사유와 접수 이력 6가지를 바꿔 보세요 →</a><br>준비 항목과 .eml 초안을 체험하려면 <b>Checklist.cmd</b>, 공지 파일(.eml·.html) 4단계 자동 분류와 .ics 일정 저장을 체험하려면 <b>Triage.cmd</b>를 실행하세요. 모두 API 키 없이 연습할 수 있습니다.</p>
+<p>가상 접수 자료로 실행한 실제 기록을 읽는 화면입니다. 새 모델 호출이나 외부 발송은 없습니다. 승인과 철회는 아래 안내에 따라 <b>Replay.cmd</b>에서 직접 시험할 수 있습니다.</p>
+<div class=layout><nav aria-label="기록 선택" id=menu></nav><section id=detail tabindex="-1" aria-live=polite></section></div>
+<section class=steps><div><h3>직접 승인하고 철회하기</h3>Windows에서 Python 3.12가 설치돼 있다면 <b>Replay.cmd</b>를 여세요. 별도 패키지나 API 키는 필요 없습니다. 두 번째 사건에서 모의 승인하고 다섯 번째까지 진행하면 이전 승인이 취소됩니다. 거절은 재시작 후 선택하세요.</div>
+<div><h3>같은 공지, 다른 목표</h3><a href="공개공지_비교.html">실제 공개 공지 두 건의 개인화 비교</a>에서 참가자의 이력만 달라질 때 결과를 확인하세요. 새 공지를 모델로 분석하거나 제출 파일을 점검하려면 <a href="README.md">설치 및 실행 안내</a>를 확인하세요.</div></section>
+<section><h3>실제 제출 준비에서 발견한 문제</h3><a href="examples/versions/compare.html">이 프로젝트의 이전 준비본 네 개 비교</a>에서 파일이 바뀐 뒤에도 남아 있던 표지 확인 항목을 볼 수 있습니다.</section>
+<p><a href="study/work.html">직접 준비표 작성하기 · 행동과 필수 항목, 기한까지 확인하는 6문항 체험</a></p><p><a href="lifecycle.html">거절한 요청이 다시 오면 어떻게 될까요? 공지 8건의 판단과 승인 이력 보기 →</a></p><footer>공식 대회 안내는 <a href="https://aifactory.space/en/competitions/9326">AIFactory</a>에서 확인할 수 있습니다. 이 화면의 사건 요약은 제작자가 작성했고, 모델이 반환한 문구와 원본 기록은 각 사건 아래에서 확인할 수 있습니다.</footer></main>
+<script>
+const rows=/*RECORDS*/[],menu=document.querySelector('#menu'),detail=document.querySelector('#detail');
+const cases=[
+['명단 발표 전','누가 대상인지 알 수 없어 기다립니다','대상 명단이 나올 때까지 보완 메일을 만들지 않고 확인 사유를 보관했습니다.'],
+['내 번호 발견','A-17의 이전 양식은 교체 대상입니다','접수번호와 기한을 확인해 사용자가 검토할 메일을 준비했습니다. 수신처와 첨부는 비어 있습니다.'],
+['같은 공지 반복','이미 준비한 초안을 다시 만들지 않습니다','원문과 접수 정보가 같았습니다. 저장된 상태만 확인하고 추가 모델 호출과 알림을 모두 생략했습니다.'],
+['다른 접수번호','같은 공지를 받은 B-31은 대상이 아닙니다','2번과 달라진 핵심 정보는 접수번호입니다. B-31은 전체 명단에 없으므로 새 초안을 준비하지 않았습니다.'],
+['요청 철회','기존 초안과 승인을 더 이상 사용할 수 없습니다','주최 측이 A-17의 보완 의무를 철회했습니다. 서버가 새 파일 저장을 막습니다. 이미 내려받은 사본은 직접 폐기해야 합니다.'],
+['늦게 도착한 공지','지난 공지가 와도 초안이 되살아나지 않습니다','3차 철회 뒤 다시 도착한 2차 공지를 걸렀습니다. 차수는 입력자가 확인해 제공합니다.'],
+['수정 전 오판','마감 변경을 중복으로 오판했습니다','12건 중 한 건에서 26일 기한이 28일로 바뀌었는데도 모델이 같은 의무로 판단했습니다. 당시 프로그램도 이를 막지 못했습니다.'],
+['수정 후 재시험','새 기한으로 초안을 만들고 다시 승인을 받습니다','같은 입력을 수정 후 다시 모델에 전달했습니다. 이전 승인으로 저장할 수 없고 새 초안은 검토 대기 상태입니다. 같은 사례의 재시험이므로 독립 평가와 구분합니다.'],
+['반송 공지 (.eml)','로컬 폴더의 누락 서류와 PDF 변환 필요성까지 짚어냈습니다','공지 .eml 파일을 읽고 내 공모전 3건 중 장애인식개선-동화에 매칭한 뒤, 로컬 제출 폴더를 직접 확인해 반송통지·저작권 누락과 .txt→PDF 변환 필요를 안내했습니다.'],
+['9326 · 변경 전','12월 21일은 연장 전 마감입니다','당시 예제 폴더에는 초안만 있고 소스 ZIP이 빠져 있었습니다. 팀 병합과 최종 제출 기한이 함께 있어 일정 저장을 보류했습니다. 12월 20일 공지에서 최종 마감이 변경됐습니다.'],
+['홍보 메일 (.eml)','내 접수 이력 3건과 무관해 폴더 조회 없이 즉시 생략했습니다','신규 사진 공모전 홍보 .eml을 읽고 내 접수 이력과 대조한 뒤, 일치하는 건이 없어 불필요한 폴더 조회와 알림을 모두 생략했습니다.'],
+['9326 · 마감 연장','12월 21일에서 22일 오후 8시로 연장됐습니다','운영진 공지의 마감 변경표를 발췌해 가상 접수 이력과 대조했습니다. 모델이 새 날짜와 소스 ZIP 누락을 짚었습니다. 앱은 기존·변경 시각이 함께 있어 자동 일정 저장을 막았습니다. 원문 확인 후 개인 일정을 직접 수정하세요.']];
+const names={draft:'초안 준비',hold:'확인 보류',silent:'알림 생략',cancel:'취소 요청',cancelled:'초안 철회',prepare:'준비 필요'};
+function add(parent,tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;parent.append(x);return x}
+function show(i,focus=true){
+ const r=rows[i],d=r.input,rec=d.receipt;detail.replaceChildren();
+ [...menu.querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));
+ add(detail,'small',i===11?'2026.12.20 · 실제 공지 272 · 모델 실행 기록':i<6?'사건 '+(i+1)+' / 6':i<8?'별도 검증 · 기한 정정':'파일 드롭 4단계 Deep Agents 실측 '+(i-7)+' / 4');
+ add(detail,'h2',cases[i][1]);
+ const f=add(detail,'div','','facts');for(const x of [rec.id,rec.type,r.triage?rec.form+' 파일':'제출본 '+rec.form,r.triage?r.calls.length+'단계 도구 호출':'공지 '+d.revision+'차'])add(f,'b',x);
+ const a=add(detail,'article','');add(a,'b',r.triage?'수신한 공지 파일':'수신한 공지');add(a,'p',d.notice);
+ if(d.pending) add(a,'p','기존 초안의 근거　'+d.pending);
+ if(d.previous_unresolved_notice)add(a,'p','이전 보류 공지　'+d.previous_unresolved_notice);
+ const q=add(detail,'div','',i===6?'decision warn':'decision');add(q,'b','앱의 최종 처리　'+names[r.status]);add(q,'p',cases[i][2]);
+ if(i===11){
+ const source=add(detail,'a','운영진 원문 확인');source.href='https://aifactory.space/ko/competitions/9326/posts/notice/272';
+ add(detail,'p','오프라인 재현 · cd app 후 python -S -m tests.test_extension · 4개 모델 응답, 17,348토큰');
+ const before=add(detail,'button','변경 전 기록 보기');before.onclick=()=>show(9);
+ }
+ if(r.deadline){add(detail,'p','추출한 마감　'+r.deadline)}
+ if(r.steps&&r.steps.length){add(detail,'h3','에이전트가 준비한 단계');const ol=add(detail,'ol','');for(const s of r.steps)add(ol,'li',s)}
+ if(r.draft){add(detail,'h3','당시 초안 · 열람용');add(detail,'pre',r.draft)}
+ add(detail,'h3',r.model?'Deep Agents 판단　'+names[r.proposal]:'모델 호출 없음 · 앱에서 처리');
+ add(detail,'p',r.reason);
+ const evidence=add(detail,'details','');add(evidence,'summary',r.triage?'4단계 도구 호출 기록과 원본 파일 확인 ('+r.calls.map(c=>c.tool).join(' → ')+')':'도구 호출과 원본 파일 확인');
+ add(evidence,'p',r.model||'로컬 상태 비교');
+ if(r.extra_tools&&r.extra_tools.length){add(evidence,'p','※ 이 기록에서는 필수 4단계 외에 Deep Agents 내장 가상 파일 도구 '+r.extra_tools.length+'회('+r.extra_tools.join(', ')+')가 호출되어 모두 실패(실제 디스크 접근 없음)했습니다.')}
+ add(evidence,'pre',JSON.stringify(r.calls,null,2));
+ const link=add(evidence,'a',r.path);link.href=r.path;add(evidence,'p','SHA-256　'+r.sha);
+ const next=add(detail,'button',i===cases.length-1?'첫 사건으로 돌아가기':i===5?'기한 정정 오판 보기':i===7?'파일 드롭 4단계 실측 보기':'다음 기록 보기','next');next.onclick=()=>show((i+1)%cases.length);
+ if(focus){detail.focus({preventScroll:true});detail.scrollIntoView({block:'start'})}
+}
+cases.forEach((c,i)=>{if(i===0||i===6||i===8)add(menu,'small',i===0?'접수 이후의 여섯 사건':i===6?'오류 수정 전후':'파일 드롭 4단계 분류');let b=add(menu,'button',(i<6?'0'+(i+1)+'　':'')+c[0]);b.onclick=()=>show(i)});
+document.getElementById('extension').onclick=(event)=>{event.preventDefault();show(11)};
+show(0,false)
+</script></html>
