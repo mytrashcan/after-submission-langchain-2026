@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">접수 이후</title>
+  <desc id="desc">공모전 정정 공지와 내 접수 이력을 대조하는 개인 비서. 봉투 속에 접수번호 A-17과 확인 표시가 보입니다.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f8e9d6" opacity=".17"/></pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ede3d3"/></linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="#161a1b"/>
+  <rect x="655" width="530" height="320" fill="url(#grid)"/>
+  <g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+    <path d="M62 60h33" stroke="#ff9269" stroke-width="5"/>
+    <text x="109" y="66" font-family="Arial,sans-serif" font-weight="bold" font-size="16" letter-spacing="3" fill="#ffac87">AFTER SUBMISSION</text>
+    <text x="56" y="168" font-size="84" font-weight="800" letter-spacing="-4" fill="#fff9ef">접수 이후</text>
+    <text x="61" y="228" font-size="28" font-weight="500" letter-spacing="-1" fill="#eee9df">정정 공지가 왔습니다. 나도 다시 내야 할까요?</text>
+    <text x="62" y="276" font-size="17" font-family="Arial,sans-serif" letter-spacing="1" fill="#b5bfbd">2026 LangChain Personal Agent Hackathon</text>
+  </g>
+  <g transform="translate(760 40) rotate(-7 150 120)">
+    <path d="M0 99 138 6Q150 -2 162 6L300 99V239H0Z" fill="#a83d22"/>
+    <rect x="25" y="37" width="250" height="160" rx="7" fill="url(#paper)"/>
+    <text x="48" y="77" font-size="22" letter-spacing="2" font-family="monospace" font-weight="bold" fill="#212827">A-17</text>
+    <path d="M49 96H218M49 112H191M49 128H151" stroke="#b9b3a6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 99 150 184 300 99V230Q300 240 290 240H10Q0 240 0 230Z" fill="#f67d50"/>
+    <path d="M0 232 128 149Q150 135 172 149L300 232Q300 240 290 240H10Q0 240 0 232" fill="#ff966c"/>
+    <path d="M6 233 128 150Q150 135 172 150L294 233" fill="none" stroke="#ffd0b0" stroke-width="2"/>
+    <circle cx="257" cy="53" r="46" fill="#20594c" stroke="#f9f2e6" stroke-width="5"/>
+    <circle cx="257" cy="53" r="36" fill="none" stroke="#a5d7bd" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <path d="m240 54 11 11 23-25" fill="none" stroke="#fcf6e9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
